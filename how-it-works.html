@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process - Laundromat App</title>
+    <meta name="description" content="Learn how Laundromat App works. Simple 3-step process for premium laundry pickup and delivery service. Schedule, we clean, we deliver.">
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Process Page Specific Styles -->
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: calc(72px + var(--space-4xl)) 0 var(--space-4xl);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.125rem;
+        }
+        
+        .process-timeline {
+            position: relative;
+            padding: var(--space-4xl) 0;
+        }
+        
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--primary-light);
+            border-radius: var(--radius-full);
+        }
+        
+        .process-step {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+            margin-bottom: var(--space-4xl);
+            position: relative;
+        }
+        
+        .process-step:nth-child(even) {
+            direction: rtl;
+        }
+        
+        .process-step:nth-child(even) > * {
+            direction: ltr;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            z-index: 1;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .step-content {
+            background: white;
+            padding: var(--space-2xl);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-base);
+        }
+        
+        .step-content:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .step-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-light);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-md);
+        }
+        
+        .step-description {
+            color: var(--gray-600);
+            line-height: 1.6;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .step-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .step-features li {
+            padding: var(--space-xs) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--gray-600);
+        }
+        
+        .step-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .app-preview {
+            background: var(--gray-50);
+            padding: var(--space-4xl) 0;
+        }
+        
+        .app-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+        
+        .app-info h2 {
+            margin-bottom: var(--space-lg);
+        }
+        
+        .app-info p {
+            margin-bottom: var(--space-xl);
+            color: var(--gray-600);
+        }
+        
+        .app-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .app-features li {
+            padding: var(--space-sm) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+        
+        .app-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .app-visual {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+        }
+        
+        .phone-mockup {
+            background: var(--gray-900);
+            border-radius: var(--radius-xl);
+            padding: var(--space-md);
+            max-width: 300px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .phone-screen {
+            background: var(--gray-100);
+            border-radius: var(--radius-lg);
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-500);
+        }
+        
+        .testimonials-section {
+            padding: var(--space-4xl) 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .testimonial-rating {
+            color: #FFA500;
+            margin-bottom: var(--space-md);
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-text {
+            color: var(--gray-700);
+            line-height: 1.6;
+            margin-bottom: var(--space-lg);
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .author-info {
+            flex: 1;
+        }
+        
+        .author-name {
+            font-weight: 600;
+            color: var(--gray-900);
+        }
+        
+        .author-role {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+        }
+        
+        .cta-section {
+            background: var(--gray-900);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 1023px) {
+            .process-timeline::before {
+                left: 20px;
+            }
+            
+            .process-step {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+                padding-left: 60px;
+            }
+            
+            .process-step:nth-child(even) {
+                direction: ltr;
+            }
+            
+            .step-number {
+                left: 20px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .app-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00B4D8" />
+                                    <stop offset="100%" style="stop-color:#48CAE4" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+                            <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
+                            <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Laundromat App
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home2.html" class="nav-link">Home 2</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="services.html" class="nav-link">Solutions</a>
+                    <a href="pricing.html" class="nav-link">Plans</a>
+                    <a href="how-it-works.html" class="nav-link">Process</a>
+                    <a href="about.html" class="nav-link">Our Story</a>
+                    <a href="contact.html" class="nav-link">Get in Touch</a>
+                </nav>
+                
+                <!-- Right Actions Section -->
+                <div class="nav-actions">
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+            <a href="services.html" class="mobile-nav-link">Solutions</a>
+            <a href="pricing.html" class="mobile-nav-link">Plans</a>
+            <a href="how-it-works.html" class="mobile-nav-link">Process</a>
+            <a href="about.html" class="mobile-nav-link">Our Story</a>
+            <a href="contact.html" class="mobile-nav-link">Get in Touch</a>
+            <a href="login.html" class="mobile-nav-link">Sign In</a>
+            <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign Up</a>
+        </nav>
+    </div>
+    
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-fade-in">How Laundromat App Works</h1>
+            <p class="animate-fade-in">Getting fresh, clean laundry has never been easier. Our simple 3-step process delivers premium service right to your door.</p>
+        </div>
+    </section>
+    
+    <!-- Process Timeline -->
+    <section class="process-timeline">
+        <div class="container">
+            <!-- Step 1: Schedule -->
+            <div class="process-step animate-fade-in">
+                <div class="step-content">
+                    <div class="step-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Schedule Your Pickup</h3>
+                    <p class="step-description">Book your laundry pickup in minutes using our app or website. Choose a time that fits your schedule.</p>
+                    <ul class="step-features">
+                        <li>Book online or through our mobile app</li>
+                        <li>Choose your preferred pickup time slot</li>
+                        <li>Select your service preferences</li>
+                        <li>Get instant confirmation</li>
+                    </ul>
+                </div>
+                <div class="step-number">1</div>
+            </div>
+            
+            <!-- Step 2: We Clean -->
+            <div class="process-step animate-fade-in">
+                <div class="step-content">
+                    <div class="step-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                            <path d="M2 17L12 22L22 17"/>
+                            <path d="M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">We Clean With Care</h3>
+                    <p class="step-description">Our professional team handles your laundry with premium products and expert techniques.</p>
+                    <ul class="step-features">
+                        <li>Eco-friendly, premium detergents</li>
+                        <li>Professional stain treatment</li>
+                        <li>Quality inspection at every step</li>
+                        <li>Careful sorting and temperature control</li>
+                    </ul>
+                </div>
+                <div class="step-number">2</div>
+            </div>
+            
+            <!-- Step 3: We Deliver -->
+            <div class="process-step animate-fade-in">
+                <div class="step-content">
+                    <div class="step-icon">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M9 11L12 14L22 4"/>
+                            <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Fresh Laundry Delivered</h3>
+                    <p class="step-description">Your clean, fresh laundry is delivered right to your door at your scheduled time.</p>
+                    <ul class="step-features">
+                        <li>Real-time delivery tracking</li>
+                        <li>Professional folding and packaging</li>
+                        <li>Contactless delivery options</li>
+                        <li>Satisfaction guaranteed</li>
+                    </ul>
+                </div>
+                <div class="step-number">3</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- App Preview Section -->
+    <section class="app-preview">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-info animate-fade-in">
+                    <h2>Manage Everything From Our App</h2>
+                    <p>Download the Laundromat App app to schedule pickups, track orders, and manage your account from anywhere.</p>
+                    
+                    <ul class="app-features">
+                        <li>Schedule pickups in seconds</li>
+                        <li>Track your order in real-time</li>
+                        <li>Manage your service preferences</li>
+                        <li>View order history and receipts</li>
+                        <li>Contact customer support instantly</li>
+                    </ul>
+                    
+                    <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+                        <button class="btn" style="background: black; color: white;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: var(--space-sm);">
+                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                            </svg>
+                            Download for iOS
+                        </button>
+                        <button class="btn" style="background: black; color: white;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-right: var(--space-sm);">
+                                <path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5h15c.83 0 1.5.67 1.5 1.5v17c0 .83-.67 1.5-1.5 1.5h-15c-.83 0-1.5-.67-1.5-1.5zm9.5-14.5c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Download for Android
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="app-visual animate-fade-in">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div style="text-align: center;">
+                                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                                    <path d="M2 17L12 22L22 17"/>
+                                    <path d="M2 12L12 17L22 12"/>
+                                </svg>
+                                <p style="margin-top: var(--space-md);">Laundromat App</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="animate-fade-in">What Our Customers Say</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Real experiences from real customers who trust Laundromat App with their laundry.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-fade-in">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"The process is incredibly simple. I schedule pickups from my phone, and they always arrive on time. My clothes have never been cleaner!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <div class="author-name">Sarah Mitchell</div>
+                            <div class="author-role">Busy Professional</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate-fade-in">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"Laundromat App has saved me so much time. The app is easy to use, and the quality is consistently excellent. Worth every penny!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JC</div>
+                        <div class="author-info">
+                            <div class="author-name">James Chen</div>
+                            <div class="author-role">Tech Entrepreneur</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card animate-fade-in">
+                    <div class="testimonial-rating">★★★★★</div>
+                    <p class="testimonial-text">"I was skeptical at first, but Laundromat App exceeded my expectations. The pickup and delivery process is seamless and reliable."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ER</div>
+                        <div class="author-info">
+                            <div class="author-name">Emily Rodriguez</div>
+                            <div class="author-role">College Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="animate-fade-in">Ready to Experience Laundromat App?</h2>
+            <p class="animate-fade-in">Join thousands of satisfied customers who enjoy premium laundry service at their fingertips.</p>
+            <div class="animate-fade-in">
+                <a href="register.html" class="btn btn-large" style="background: var(--accent); color: white;">Schedule Your First Pickup</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="section" style="background: var(--gray-50); padding-top: var(--space-3xl); padding-bottom: var(--space-xl);">
+        <div class="container">
+            <div class="text-center" style="padding-top: var(--space-xl); border-top: 1px solid var(--gray-200);">
+                <p style="color: var(--gray-600);">&copy; 2026 Laundromat App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

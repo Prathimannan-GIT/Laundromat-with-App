@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plans - Laundromat App</title>
+    <meta name="description" content="Choose the perfect Laundromat App plan for your laundry needs. Flexible pricing options for individuals, families, and businesses.">
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Pricing Page Specific Styles -->
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: calc(72px + var(--space-4xl)) 0 var(--space-4xl);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.125rem;
+        }
+        
+        .pricing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-3xl);
+        }
+        
+        .toggle-label {
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--gray-300);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+        
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: var(--transition-fast);
+        }
+        
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(30px);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-2xl);
+            margin-bottom: var(--space-4xl);
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--gray-200);
+            position: relative;
+            transition: var(--transition-base);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-4px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--space-sm);
+            text-align: center;
+        }
+        
+        .plan-description {
+            color: var(--gray-600);
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .plan-price {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+        
+        .price-currency {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            vertical-align: super;
+        }
+        
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+        
+        .price-period {
+            font-size: 1rem;
+            color: var(--gray-600);
+        }
+        
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: var(--space-xl) 0;
+        }
+        
+        .plan-features li {
+            padding: var(--space-sm) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--gray-600);
+        }
+        
+        .plan-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        
+        .plan-features li.not-included::before {
+            content: '✗';
+            color: var(--gray-400);
+        }
+        
+        .plan-cta {
+            width: 100%;
+        }
+        
+        .faq-section {
+            background: var(--gray-50);
+            padding: var(--space-4xl) 0;
+        }
+        
+        .faq-grid {
+            display: grid;
+            gap: var(--space-lg);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            border: 1px solid var(--gray-200);
+        }
+        
+        .faq-question {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: var(--space-sm);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+        
+        .faq-toggle {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            transition: var(--transition-fast);
+        }
+        
+        .cta-section {
+            background: var(--gray-900);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 1023px) {
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-4px);
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-xl);
+            }
+            
+            .price-amount {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00B4D8" />
+                                    <stop offset="100%" style="stop-color:#48CAE4" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+                            <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
+                            <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Laundromat App
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home2.html" class="nav-link">Home 2</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="services.html" class="nav-link">Solutions</a>
+                    <a href="pricing.html" class="nav-link">Plans</a>
+                    <a href="how-it-works.html" class="nav-link">Process</a>
+                    <a href="about.html" class="nav-link">Our Story</a>
+                    <a href="contact.html" class="nav-link">Get in Touch</a>
+                </nav>
+                
+                <!-- Right Actions Section -->
+                <div class="nav-actions">
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+            <a href="services.html" class="mobile-nav-link">Solutions</a>
+            <a href="pricing.html" class="mobile-nav-link">Plans</a>
+            <a href="how-it-works.html" class="mobile-nav-link">Process</a>
+            <a href="about.html" class="mobile-nav-link">Our Story</a>
+            <a href="contact.html" class="mobile-nav-link">Get in Touch</a>
+            <a href="login.html" class="mobile-nav-link">Sign In</a>
+            <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign Up</a>
+        </nav>
+    </div>
+    
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-fade-in">Choose Your Perfect Plan</h1>
+            <p class="animate-fade-in">Flexible pricing options designed to fit your lifestyle and budget. No hidden fees, cancel anytime.</p>
+        </div>
+    </section>
+    
+    <!-- Pricing Toggle -->
+    <section class="section">
+        <div class="container">
+            <div class="pricing-toggle animate-fade-in">
+                <span class="toggle-label">Monthly</span>
+                <div class="toggle-switch" id="pricingToggle">
+                    <div class="toggle-slider"></div>
+                </div>
+                <span class="toggle-label">Annual (Save 20%)</span>
+            </div>
+            
+            <!-- Pricing Grid -->
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card animate-fade-in">
+                    <h3 class="plan-name">Starter</h3>
+                    <p class="plan-description">Perfect for individuals and occasional laundry needs</p>
+                    
+                    <div class="plan-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount" data-monthly="29" data-annual="23">29</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    
+                    <ul class="plan-features">
+                        <li>Up to 20 lbs per month</li>
+                        <li>Free pickup & delivery</li>
+                        <li>Wash & fold service</li>
+                        <li>7-day turnaround</li>
+                        <li>Mobile app access</li>
+                        <li class="not-included">Express delivery</li>
+                        <li class="not-included">Priority support</li>
+                    </ul>
+                    
+                    <a href="register.html" class="btn btn-secondary plan-cta">Get Started</a>
+                </div>
+                
+                <!-- Standard Plan (Featured) -->
+                <div class="pricing-card featured animate-fade-in">
+                    <div class="popular-badge">Most Popular</div>
+                    <h3 class="plan-name">Standard</h3>
+                    <p class="plan-description">Ideal for regular laundry users and small families</p>
+                    
+                    <div class="plan-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount" data-monthly="59" data-annual="47">59</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    
+                    <ul class="plan-features">
+                        <li>Up to 50 lbs per month</li>
+                        <li>Free pickup & delivery</li>
+                        <li>Wash & fold + dry cleaning</li>
+                        <li>3-day turnaround</li>
+                        <li>Mobile app access</li>
+                        <li>Express delivery (2x/month)</li>
+                        <li>Priority support</li>
+                    </ul>
+                    
+                    <a href="register.html" class="btn btn-primary plan-cta">Get Started</a>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="pricing-card animate-fade-in">
+                    <h3 class="plan-name">Premium</h3>
+                    <p class="plan-description">Best for large families and laundry power users</p>
+                    
+                    <div class="plan-price">
+                        <span class="price-currency">$</span>
+                        <span class="price-amount" data-monthly="99" data-annual="79">99</span>
+                        <span class="price-period">/month</span>
+                    </div>
+                    
+                    <ul class="plan-features">
+                        <li>Up to 100 lbs per month</li>
+                        <li>Free pickup & delivery</li>
+                        <li>All services included</li>
+                        <li>24-hour turnaround</li>
+                        <li>Mobile app access</li>
+                        <li>Unlimited express delivery</li>
+                        <li>VIP support + dedicated manager</li>
+                    </ul>
+                    
+                    <a href="register.html" class="btn btn-secondary plan-cta">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="text-center mb-2xl">
+                <h2 class="animate-fade-in">Frequently Asked Questions</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Everything you need to know about Laundromat App pricing and plans.</p>
+            </div>
+            
+            <div class="faq-grid">
+                <div class="faq-item animate-fade-in">
+                    <div class="faq-question">
+                        How does the monthly weight limit work?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Each plan includes a specific weight limit per month. If you exceed your limit, additional pounds are charged at a discounted rate of $1.49 per pound for Standard and Premium members.
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-fade-in">
+                    <div class="faq-question">
+                        Can I change my plan anytime?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing cycle, and we'll prorate any differences.
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-fade-in">
+                    <div class="faq-question">
+                        What's included in free pickup & delivery?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Free pickup and delivery includes scheduled collections and drop-offs within our service area. We provide laundry bags and track your order from pickup to delivery.
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-fade-in">
+                    <div class="faq-question">
+                        Do you offer custom plans?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! We offer custom plans for businesses and special requirements. Contact our sales team to create a tailored solution for your needs.
+                    </div>
+                </div>
+                
+                <div class="faq-item animate-fade-in">
+                    <div class="faq-question">
+                        What if I'm not satisfied with the service?
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        We offer a 100% satisfaction guarantee. If you're not happy with our service, we'll re-clean your items for free or provide a full refund.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="animate-fade-in">Ready to Get Started?</h2>
+            <p class="animate-fade-in">Join thousands of satisfied customers who enjoy premium laundry service at their fingertips.</p>
+            <div class="animate-fade-in">
+                <a href="register.html" class="btn btn-large" style="background: var(--accent); color: white;">Start Your Free Trial</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="section" style="background: var(--gray-50); padding-top: var(--space-3xl); padding-bottom: var(--space-xl);">
+        <div class="container">
+            <div class="text-center" style="padding-top: var(--space-xl); border-top: 1px solid var(--gray-200);">
+                <p style="color: var(--gray-600);">&copy; 2026 Laundromat App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+        // Pricing toggle functionality
+        const pricingToggle = document.getElementById('pricingToggle');
+        const priceAmounts = document.querySelectorAll('.price-amount');
+        const pricePeriods = document.querySelectorAll('.price-period');
+        
+        pricingToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            const isAnnual = this.classList.contains('active');
+            
+            priceAmounts.forEach(price => {
+                const monthlyPrice = price.dataset.monthly;
+                const annualPrice = price.dataset.annual;
+                price.textContent = isAnnual ? annualPrice : monthlyPrice;
+            });
+            
+            pricePeriods.forEach(period => {
+                period.textContent = isAnnual ? '/month (billed annually)' : '/month';
+            });
+        });
+        
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const toggle = this.querySelector('.faq-toggle');
+                
+                // Toggle answer visibility
+                if (answer.style.display === 'none' || answer.style.display === '') {
+                    answer.style.display = 'block';
+                    toggle.textContent = '-';
+                } else {
+                    answer.style.display = 'none';
+                    toggle.textContent = '+';
+                }
+            });
+        });
+        
+        // Initially hide FAQ answers
+        document.querySelectorAll('.faq-answer').forEach(answer => {
+            answer.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

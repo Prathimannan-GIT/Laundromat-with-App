@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundromat App - Premium Laundry & Dry Cleaning Delivery</title>
+    <meta name="description" content="Premium laundry and dry cleaning delivery service. Free pickup, eco-friendly cleaning, on-time delivery. Schedule your pickup today!">
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2300B4D8' /><stop offset='100%25' style='stop-color:%2348CAE4' /></linearGradient></defs><circle cx='16' cy='16' r='14' fill='url(%23grad)'/><path d='M12 10 L20 10 L20 22 L12 22 Z' fill='white' stroke='white' stroke-width='2'/><path d='M14 14 L18 14 M14 17 L18 17' stroke='%2300B4D8' stroke-width='2' stroke-linecap='round'/></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00B4D8" />
+                                    <stop offset="100%" style="stop-color:#48CAE4" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+                            <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
+                            <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Laundromat App
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home2.html" class="nav-link">Home 2</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="services.html" class="nav-link">Solutions</a>
+                    <a href="pricing.html" class="nav-link">Plans</a>
+                    <a href="how-it-works.html" class="nav-link">Process</a>
+                    <a href="about.html" class="nav-link">Our Story</a>
+                    <a href="contact.html" class="nav-link">Get in Touch</a>
+                </nav>
+                
+                <!-- Right Actions Section -->
+                <div class="nav-actions">
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+            <a href="services.html" class="mobile-nav-link">Solutions</a>
+            <a href="pricing.html" class="mobile-nav-link">Plans</a>
+            <a href="how-it-works.html" class="mobile-nav-link">Process</a>
+            <a href="about.html" class="mobile-nav-link">Our Story</a>
+            <a href="contact.html" class="mobile-nav-link">Get in Touch</a>
+            <a href="login.html" class="mobile-nav-link">Sign In</a>
+            <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign Up</a>
+        </nav>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero" style="background: linear-gradient(rgba(0, 180, 216, 0.9), rgba(0, 150, 199, 0.9)), url('images/hero/laundry-hero.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="container">
+            <div class="hero-content animate-fade-in">
+                <h1 class="hero-title">Premium Laundry & Dry Cleaning Delivery</h1>
+                <p class="hero-subtitle">Free pickup, eco-friendly cleaning, and on-time delivery. Experience the convenience of professional laundry service at your fingertips.</p>
+                <div class="hero-actions">
+                    <a href="register.html" class="btn btn-primary btn-large">Schedule a Pickup</a>
+                    <a href="how-it-works.html" class="btn btn-secondary btn-large">How It Works</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Preview -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-2xl">
+                <h2 class="animate-fade-in">Our Premium Services</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Professional cleaning solutions tailored to your needs, using eco-friendly products and advanced techniques.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 grid-cols-4">
+                <div class="card service-card animate-fade-in">
+                    <div class="service-icon">
+                        <img src="images/services/wash-fold.jpg" alt="Wash & Fold Service" style="width: 800px; height: auto;">
+                    </div>
+                    <h3 class="service-title">Wash & Fold</h3>
+                    <p class="service-description">Professional washing, drying, and folding with premium detergents and fabric softeners.</p>
+                </div>
+                
+                <div class="card service-card animate-fade-in">
+                    <div class="service-icon">
+                        <img src="images/services/dry-cleaning.jpg" alt="Dry Cleaning Service" style="width: 800px; height: auto;">
+                    </div>
+                    <h3 class="service-title">Dry Cleaning</h3>
+                    <p class="service-description">Expert dry cleaning for delicate fabrics, suits, dresses, and formal wear.</p>
+                </div>
+                
+                <div class="card service-card animate-fade-in">
+                    <div class="service-icon">
+                        <img src="images/services/ironing.jpg" alt="Ironing Service" style="width: 800px; height: auto;">
+                    </div>
+                    <h3 class="service-title">Ironing & Pressing</h3>
+                    <p class="service-description">Perfect ironing and pressing for a crisp, professional look every time.</p>
+                </div>
+                
+                <div class="card service-card animate-fade-in">
+                    <div class="service-icon">
+                        <img src="images/services/express.jpg" alt="Express Delivery Service" style="width: 200px; height: auto;">
+                    </div>
+                    <h3 class="service-title">Express Delivery</h3>
+                    <p class="service-description">Same-day delivery for urgent laundry needs. Fast and reliable service.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- How It Works Section -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-2xl">
+                <h2 class="animate-fade-in">How It Works</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Get fresh laundry in three simple steps. Schedule, we pickup, we deliver.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 grid-cols-3">
+                <div class="text-center animate-fade-in">
+                    <div class="step-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                            <path d="M2 17L12 22L22 17"/>
+                            <path d="M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <h3>1. Schedule Pickup</h3>
+                    <p>Book your pickup online or through our app. Choose a time that works for your schedule.</p>
+                </div>
+                
+                <div class="text-center animate-fade-in">
+                    <div class="step-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M9 12l2 2 4-4"/>
+                            <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"/>
+                            <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"/>
+                            <path d="M13 12h1"/>
+                        </svg>
+                    </div>
+                    <h3>2. We Clean</h3>
+                    <p>Our professional team handles your laundry with eco-friendly products and premium care.</p>
+                </div>
+                
+                <div class="text-center animate-fade-in">
+                    <div class="step-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h3>3. Fast Delivery</h3>
+                    <p>Fresh, clean laundry delivered right to your door at your scheduled time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Why Choose Us Section -->
+    <section class="section" style="background: var(--gray-50);">
+        <div class="container">
+            <div class="text-center mb-2xl">
+                <h2 class="animate-fade-in">Why Choose Laundromat App</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Experience the difference with our premium laundry service designed for your convenience.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 grid-cols-2 grid-cols-3">
+                <div class="card animate-fade-in">
+                    <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                            <path d="M2 17L12 22L22 17"/>
+                            <path d="M2 12L12 17L22 12"/>
+                        </svg>
+                    </div>
+                    <h3>Free Pickup & Delivery</h3>
+                    <p>Convenient door-to-door service at no extra cost. We come to you and deliver back to you.</p>
+                </div>
+                
+                <div class="card animate-fade-in">
+                    <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h3>Eco-Friendly Cleaning</h3>
+                    <p>We use biodegradable detergents and energy-efficient equipment to protect the environment.</p>
+                </div>
+                
+                <div class="card animate-fade-in">
+                    <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3>Premium Quality</h3>
+                    <p>Professional cleaning with attention to detail. Your clothes deserve the best care.</p>
+                </div>
+                
+                <div class="card animate-fade-in">
+                    <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <h3>Same-Day Service</h3>
+                    <p>Need it fast? We offer same-day delivery for urgent laundry needs.</p>
+                </div>
+                
+                <div class="card animate-fade-in">
+                    <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3>100% Satisfaction</h3>
+                    <p>We guarantee your satisfaction. If you're not happy, we'll re-clean for free.</p>
+                </div>
+                
+                <div class="card animate-fade-in">
+                    <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                    </div>
+                    <h3>Affordable Pricing</h3>
+                    <p>Transparent pricing with no hidden fees. Premium service at competitive rates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="section" style="background: var(--gray-50);">
+        <div class="container">
+            <div class="text-center mb-2xl">
+                <h2 class="animate-fade-in">What Our Customers Say</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Real experiences from real customers who trust Laundromat App with their laundry.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 grid-cols-3">
+                <div class="card animate-fade-in">
+                    <div style="margin-bottom: var(--space-md);">
+                        <span style="color: var(--accent); font-size: 1.5rem;">★★★★★</span>
+                    </div>
+                    <p>"Laundromat App has saved me so much time. The app is easy to use, and the quality is consistently excellent. Worth every penny!"</p>
+                    <div style="margin-top: var(--space-md); display: flex; align-items: center; gap: var(--space-sm);">
+                        <img src="images/testimonials/customer1.jpg" alt="James Chen" style="width: 200px; height: 200px; border-radius: 50%;">
+                        <div>
+                            <div style="font-weight: 600;">James Chen</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-600);">Tech Entrepreneur</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-fade-in">
+                    <div style="margin-bottom: var(--space-md);">
+                        <span style="color: var(--accent); font-size: 1.5rem;">★★★★★</span>
+                    </div>
+                    <p>"The process is incredibly simple. I schedule pickups from my phone, and they always arrive on time. My clothes have never been cleaner!"</p>
+                    <div style="margin-top: var(--space-md); display: flex; align-items: center; gap: var(--space-sm);">
+                        <img src="images/testimonials/customer2.jpg" alt="Sarah Mitchell" style="width: 200px; height: 200px; border-radius: 50%;">
+                        <div>
+                            <div style="font-weight: 600;">Sarah Mitchell</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-600);">Busy Mom</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card animate-fade-in">
+                    <div style="margin-bottom: var(--space-md);">
+                        <span style="color: var(--accent); font-size: 1.5rem;">★★★★★</span>
+                    </div>
+                    <p>"I was skeptical at first, but Laundromat App exceeded my expectations. The pickup and delivery process is seamless and reliable."</p>
+                    <div style="margin-top: var(--space-md); display: flex; align-items: center; gap: var(--space-sm);">
+                        <img src="images/testimonials/customer3.jpg" alt="Emily Rodriguez" style="width: 200px; height: 200px; border-radius: 50%;">
+                        <div>
+                            <div style="font-weight: 600;">Emily Rodriguez</div>
+                            <div style="font-size: 0.875rem; color: var(--gray-600);">College Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center animate-fade-in" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: var(--space-3xl); border-radius: var(--radius-xl);">
+                <h2 style="color: white; margin-bottom: var(--space-lg);">Ready to Experience Premium Laundry Service?</h2>
+                <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: var(--space-xl); max-width: 600px; margin-left: auto; margin-right: auto;">Join thousands of satisfied customers who enjoy fresh, clean laundry delivered right to their door.</p>
+                <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
+                    <a href="register.html" class="btn btn-large" style="background: white; color: var(--primary);">Get Started Today</a>
+                    <a href="how-it-works.html" class="btn btn-large btn-secondary" style="border-color: white; color: white;">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="section" style="background: var(--gray-50); padding-top: var(--space-3xl); padding-bottom: var(--space-xl);">
+        <div class="container">
+            <div class="text-center" style="padding-top: var(--space-xl); border-top: 1px solid var(--gray-200);">
+                <p style="color: var(--gray-600);">&copy; 2026 Laundromat App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

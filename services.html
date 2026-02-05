@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions - Laundromat App</title>
+    <meta name="description" content="Explore Laundromat App's premium laundry and dry cleaning solutions. Professional wash & fold, dry cleaning, ironing, and express delivery services.">
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Services Page Specific Styles -->
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: calc(72px + var(--space-4xl)) 0 var(--space-4xl);
+            color: white;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .page-header p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.125rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-4xl);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .service-card-detailed {
+            background: white;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-base);
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto;
+            height: auto;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card-detailed:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .service-card-header {
+            background: var(--primary-light);
+            padding: var(--space-xl);
+            text-align: center;
+        }
+        
+        .service-icon-large {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-lg);
+            background: white;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-card-body {
+            padding: var(--space-lg);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin: var(--space-lg) 0;
+        }
+        
+        .service-features li {
+            padding: var(--space-sm) 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--gray-600);
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+        
+        .service-price-note {
+            font-size: 0.875rem;
+            color: var(--gray-500);
+            margin-bottom: var(--space-lg);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: var(--space-md);
+            right: var(--space-md);
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .process-section {
+            background: var(--gray-50);
+            padding: var(--space-4xl) 0;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto var(--space-lg);
+        }
+        
+        .cta-section {
+            background: var(--gray-900);
+            color: white;
+            padding: var(--space-4xl) 0;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            margin-bottom: var(--space-lg);
+        }
+        
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 767px) {
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: var(--space-lg);
+                max-width: 100%;
+            }
+            
+            .service-card-detailed {
+                max-width: 100%;
+                min-height: 250px;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Tablet Responsiveness */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-lg);
+                max-width: 800px;
+            }
+            
+            .service-card-detailed {
+                max-width: 350px;
+                min-height: 260px;
+            }
+        }
+        
+        /* Large Desktop */
+        @media (min-width: 1025px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-xl);
+                max-width: 1200px;
+            }
+            
+            .service-card-detailed {
+                max-width: 380px;
+                min-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00B4D8" />
+                                    <stop offset="100%" style="stop-color:#48CAE4" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+                            <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
+                            <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Laundromat App
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home2.html" class="nav-link">Home 2</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="services.html" class="nav-link">Solutions</a>
+                    <a href="pricing.html" class="nav-link">Plans</a>
+                    <a href="how-it-works.html" class="nav-link">Process</a>
+                    <a href="about.html" class="nav-link">Our Story</a>
+                    <a href="contact.html" class="nav-link">Get in Touch</a>
+                </nav>
+                
+                <!-- Right Actions Section -->
+                <div class="nav-actions">
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+            <a href="services.html" class="mobile-nav-link">Solutions</a>
+            <a href="pricing.html" class="mobile-nav-link">Plans</a>
+            <a href="how-it-works.html" class="mobile-nav-link">Process</a>
+            <a href="about.html" class="mobile-nav-link">Our Story</a>
+            <a href="contact.html" class="mobile-nav-link">Get in Touch</a>
+            <a href="login.html" class="mobile-nav-link">Sign In</a>
+            <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign Up</a>
+        </nav>
+    </div>
+    
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate-fade-in">Premium Laundry Solutions</h1>
+            <p class="animate-fade-in">Professional cleaning services tailored to your needs. From everyday laundry to delicate dry cleaning, we've got you covered.</p>
+        </div>
+    </section>
+    
+    <!-- Services Grid -->
+    <section class="section">
+        <div class="container">
+            <div class="services-grid">
+                <!-- Wash & Fold -->
+                <div class="service-card-detailed animate-fade-in">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="service-card-header">
+                        <div class="service-icon-large">
+                            <img src="images/services/hero wash fold1.jpg" alt="Wash & Fold">
+                        </div>
+                        <h3>Wash & Fold</h3>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Our signature service with professional washing, drying, and folding using premium detergents and fabric softeners.</p>
+                        
+                        <ul class="service-features">
+                            <li>Premium eco-friendly detergents</li>
+                            <li>Machine drying with proper temperature settings</li>
+                            <li>Professional folding and organization</li>
+                            <li>Free pickup and delivery</li>
+                            <li>24-hour turnaround available</li>
+                        </ul>
+                        
+                        <div class="service-price">$1.99 per pound</div>
+                        <div class="service-price-note">Minimum order: 10 pounds</div>
+                        
+                        <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                    </div>
+                </div>
+                
+                <!-- Dry Cleaning -->
+                <div class="service-card-detailed animate-fade-in">
+                    <div class="service-card-header">
+                        <div class="service-icon-large">
+                            <img src="images/services/dry-cleaning1.jpg" alt="Dry Cleaning">
+                        </div>
+                        <h3>Dry Cleaning</h3>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Expert dry cleaning for delicate fabrics, suits, dresses, and formal wear using advanced cleaning techniques.</p>
+                        
+                        <ul class="service-features">
+                            <li>Delicate fabric care specialists</li>
+                            <li>Stain treatment and removal</li>
+                            <li>Pressing and finishing</li>
+                            <li>Garment bag protection</li>
+                            <li>Same-day service available</li>
+                        </ul>
+                        
+                        <div class="service-price">Starting at $5.99 per item</div>
+                        <div class="service-price-note">Pricing varies by garment type</div>
+                        
+                        <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                    </div>
+                </div>
+                
+                <!-- Ironing & Pressing -->
+                <div class="service-card-detailed animate-fade-in">
+                    <div class="service-card-header">
+                        <div class="service-icon-large">
+                            <img src="images/services/ironing1.jpg" alt="Ironing & Pressing">
+                        </div>
+                        <h3>Ironing & Pressing</h3>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Perfect ironing and pressing for a crisp, professional look. Ideal for business shirts, pants, and formal wear.</p>
+                        
+                        <ul class="service-features">
+                            <li>Professional steam pressing</li>
+                            <li>Wrinkle removal guarantee</li>
+                            <li>Collar and cuff detailing</li>
+                            <li>Hanger service included</li>
+                            <li>Express 2-hour service</li>
+                        </ul>
+                        
+                        <div class="service-price">$3.99 per shirt</div>
+                        <div class="service-price-note">Bulk discounts available</div>
+                        
+                        <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                    </div>
+                </div>
+                
+                <!-- Express Delivery -->
+                <div class="service-card-detailed animate-fade-in">
+                    <div class="service-card-header">
+                        <div class="service-icon-large">
+                            <img src="images/services/express1.jpg" alt="Express Delivery">
+                        </div>
+                        <h3>Express Delivery</h3>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Same-day pickup and delivery for urgent laundry needs. Fast, reliable service when time matters most.</p>
+                        
+                        <ul class="service-features">
+                            <li>Same-day pickup and delivery</li>
+                            <li>Priority processing</li>
+                            <li>Real-time tracking</li>
+                            <li>Dedicated customer support</li>
+                            <li>Available 7 days a week</li>
+                        </ul>
+                        
+                        <div class="service-price">$12.99 surcharge</div>
+                        <div class="service-price-note">Plus regular service pricing</div>
+                        
+                        <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                    </div>
+                </div>
+                
+                <!-- Shoe & Bag Care -->
+                <div class="service-card-detailed animate-fade-in">
+                    <div class="service-card-header">
+                        <div class="service-icon-large">
+                            <img src="images/services/shoe-bag-care.jpg" alt="Shoe & Bag Care">
+                        </div>
+                        <h3>Shoe & Bag Care</h3>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Professional cleaning and restoration for shoes, handbags, and leather accessories using specialized techniques.</p>
+                        
+                        <ul class="service-features">
+                            <li>Leather conditioning and treatment</li>
+                            <li>Deep cleaning and deodorizing</li>
+                            <li>Scuff and stain removal</li>
+                            <li>Protection spray application</li>
+                            <li>Expert color restoration</li>
+                        </ul>
+                        
+                        <div class="service-price">Starting at $19.99</div>
+                        <div class="service-price-note">Based on item complexity</div>
+                        
+                        <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                    </div>
+                </div>
+                
+                <!-- Wedding & Formal -->
+                <div class="service-card-detailed animate-fade-in">
+                    <div class="service-card-header">
+                        <div class="service-icon-large">
+                            <img src="images/services/wedding-formal.jpg" alt="Wedding & Formal">
+                        </div>
+                        <h3>Wedding & Formal</h3>
+                    </div>
+                    <div class="service-card-body">
+                        <p>Specialized care for wedding dresses, formal gowns, and special occasion garments with preservation options.</p>
+                        
+                        <ul class="service-features">
+                            <li>Delicate fabric specialists</li>
+                            <li>Bead and embellishment care</li>
+                            <li>Preservation boxing available</li>
+                            <li>Alteration coordination</li>
+                            <li>Insurance coverage included</li>
+                        </ul>
+                        
+                        <div class="service-price">Starting at $149</div>
+                        <div class="service-price-note">Free consultation included</div>
+                        
+                        <a href="register.html" class="btn btn-primary" style="width: 100%;">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="animate-fade-in">How Our Service Works</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Getting started with Laundromat App is simple. Four easy steps to fresh, clean laundry.</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="process-step animate-fade-in">
+                    <div class="step-number">1</div>
+                    <h3>Schedule Pickup</h3>
+                    <p>Book your pickup online or through our app. Choose a time that works for your schedule.</p>
+                </div>
+                
+                <div class="process-step animate-fade-in">
+                    <div class="step-number">2</div>
+                    <h3>We Collect</h3>
+                    <p>Our professional team arrives at your door, collects your laundry, and provides a receipt.</p>
+                </div>
+                
+                <div class="process-step animate-fade-in">
+                    <div class="step-number">3</div>
+                    <h3>We Clean</h3>
+                    <p>Your items are professionally cleaned using eco-friendly products and advanced techniques.</p>
+                </div>
+                
+                <div class="process-step animate-fade-in">
+                    <div class="step-number">4</div>
+                    <h3>We Deliver</h3>
+                    <p>Fresh, clean laundry is delivered right to your door at your scheduled time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="animate-fade-in">Ready to Experience Premium Laundry Service?</h2>
+            <p class="animate-fade-in">Join thousands of satisfied customers who trust Laundromat App with their laundry needs.</p>
+            <div class="animate-fade-in">
+                <a href="register.html" class="btn btn-large" style="background: var(--accent); color: white;">Schedule Your First Pickup</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="section" style="background: var(--gray-50); padding-top: var(--space-3xl); padding-bottom: var(--space-xl);">
+        <div class="container">
+            <div class="text-center" style="padding-top: var(--space-xl); border-top: 1px solid var(--gray-200);">
+                <p style="color: var(--gray-600);">&copy; 2026 Laundromat App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

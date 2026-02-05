@@ -1,0 +1,881 @@
+/* ===== LAUNDROMAT APP - PREMIUM LAUNDRY SERVICE ===== */
+/* Design quality should be strong enough to be sold as a premium UI kit */
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  /* Colors */
+  --primary: #00B4D8;
+  --primary-dark: #0096C7;
+  --primary-light: #90E0EF;
+  --secondary: #48CAE4;
+  --accent: #FF6B6B;
+  
+  /* Neutrals */
+  --white: #FFFFFF;
+  --gray-50: #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-300: #CBD5E1;
+  --gray-400: #94A3B8;
+  --gray-500: #64748B;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --gray-800: #1E293B;
+  --gray-900: #0F172A;
+  
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+}
+
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  color: var(--gray-700);
+  background-color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--gray-900);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--gray-900);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--gray-800);
+}
+
+h4 {
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--gray-800);
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--gray-600);
+  margin-bottom: var(--space-md);
+}
+
+/* ===== LAYOUT ===== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section {
+  padding: var(--space-4xl) 0;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.grid-cols-1 { grid-template-columns: 1fr; }
+.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+.gap-xl { gap: var(--space-xl); }
+
+/* ===== COMPONENTS ===== */
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--gray-900);
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--gray-200);
+  z-index: 1000;
+  transition: var(--transition-base);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  width: 100%;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  flex: 0 0 auto;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--gray-600);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: var(--transition-fast);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-base);
+  white-space: nowrap;
+  min-height: 44px;
+}
+
+/* Form Inputs */
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-family: var(--font-primary);
+  transition: var(--transition-fast);
+  background: var(--white);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+}
+
+.form-label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: var(--space-sm);
+  color: var(--gray-700);
+}
+
+.form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+  background: var(--white);
+  color: var(--gray-700);
+  border: 2px solid var(--gray-200);
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--gray-50);
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: var(--radius-lg);
+}
+
+/* Cards */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  transition: var(--transition-base);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Hero Section */
+.hero {
+  padding: calc(72px + var(--space-4xl)) 0 var(--space-4xl);
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  margin-bottom: var(--space-lg);
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--gray-600);
+  margin-bottom: var(--space-2xl);
+}
+
+.hero-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Service Cards */
+.service-card {
+  text-align: center;
+  padding: var(--space-2xl);
+}
+
+.service-icon {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  min-height: 200px;
+}
+
+.service-icon-large {
+  width: 100%;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto var(--space-lg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.service-icon-large img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius-lg);
+}
+
+.service-card-interactive .service-icon {
+  width: 100%;
+  min-height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.service-title {
+  margin-bottom: var(--space-sm);
+  color: var(--gray-900);
+}
+
+.service-description {
+  color: var(--gray-600);
+  font-size: 0.95rem;
+}
+
+/* Mobile Menu */
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-sm);
+  z-index: 1001;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--gray-700);
+  margin: 5px 0;
+  transition: var(--transition-fast);
+  transform-origin: center;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 300px;
+  height: 100vh;
+  background: var(--white);
+  box-shadow: var(--shadow-xl);
+  transition: var(--transition-base);
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.mobile-menu.active {
+  right: 0;
+}
+
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-base);
+  z-index: 999;
+}
+
+.mobile-menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-nav {
+  padding: var(--space-2xl) var(--space-lg);
+  padding-top: 100px;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: var(--space-md) 0;
+  text-decoration: none;
+  color: var(--gray-700);
+  font-weight: 500;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+  transition: var(--transition-fast);
+}
+
+.mobile-nav-link:hover {
+  color: var(--primary);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+/* Mobile: 320px - 479px */
+@media (max-width: 479px) {
+  .container {
+    padding: 0 var(--space-sm);
+  }
+  
+  .section {
+    padding: var(--space-2xl) 0;
+  }
+  
+  .hero {
+    padding: calc(72px + var(--space-2xl)) 0 var(--space-2xl);
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  
+  .btn {
+    width: 100%;
+    max-width: 280px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+  
+  .nav {
+    display: none;
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+  }
+  
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Typography improvements */
+  h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  
+  h3 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  
+  /* Form improvements */
+  .form-input {
+    font-size: 16px;
+    min-height: 48px;
+  }
+  
+  /* Card improvements */
+  .card {
+    padding: var(--space-lg);
+  }
+  
+  /* Prevent horizontal scrolling */
+  body {
+    overflow-x: hidden;
+  }
+  
+  * {
+    max-width: 100%;
+  }
+}
+
+/* Tablet: 480px - 767px */
+@media (min-width: 480px) and (max-width: 767px) {
+  .nav {
+    display: none;
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+  }
+  
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .btn {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  
+  .hero-actions {
+    gap: var(--space-md);
+  }
+  
+  /* Form improvements */
+  .form-input {
+    font-size: 16px;
+    min-height: 48px;
+  }
+  
+  /* Prevent horizontal scrolling */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Tablet Landscape: 768px - 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Laptop: 1024px - 1439px */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+/* Desktop: 1440px+ */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* ===== UTILITIES ===== */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.mb-sm { margin-bottom: var(--space-sm); }
+.mb-md { margin-bottom: var(--space-md); }
+.mb-lg { margin-bottom: var(--space-lg); }
+.mb-xl { margin-bottom: var(--space-xl); }
+.mb-2xl { margin-bottom: var(--space-2xl); }
+
+.mt-sm { margin-top: var(--space-sm); }
+.mt-md { margin-top: var(--space-md); }
+.mt-lg { margin-top: var(--space-lg); }
+.mt-xl { margin-top: var(--space-xl); }
+.mt-2xl { margin-top: var(--space-2xl); }
+
+.hidden { display: none; }
+.block { display: block; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ===== LOADING STATES ===== */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ===== FOCUS STATES ===== */
+.btn:focus,
+.nav-link:focus,
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .header,
+  .mobile-menu-toggle,
+  .mobile-menu,
+  .mobile-menu-overlay {
+    display: none;
+  }
+  
+  .section {
+    padding: var(--space-lg) 0;
+  }
+}
+
+/* ===== BACKGROUND IMAGES ===== */
+
+/* Hero Backgrounds */
+.hero {
+  background: linear-gradient(135deg, rgba(0, 180, 216, 0.9), rgba(0, 150, 199, 0.9)), 
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><pattern id="laundry-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="2" fill="rgba(255,255,255,0.1)"/><path d="M10 50 Q 50 10 90 50" stroke="rgba(255,255,255,0.05)" fill="none"/><path d="M10 50 Q 50 90 90 50" stroke="rgba(255,255,255,0.05)" fill="none"/></pattern></defs><rect width="1920" height="1080" fill="url(%23laundry-pattern)"/></svg>'),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2300B4D8;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%2348CAE4;stop-opacity:0.1"/></linearGradient></defs><rect width="1920" height="1080" fill="url(%23hero-grad)"/><g opacity="0.1"><circle cx="200" cy="200" r="100" fill="white"/><circle cx="1720" cy="880" r="150" fill="white"/><circle cx="1600" cy="300" r="80" fill="white"/><circle cx="300" cy="900" r="120" fill="white"/></g></svg>');
+  background-size: cover, auto, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: fixed, scroll, fixed;
+}
+
+/* Service Cards Background */
+.service-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="service-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 5 L25 15 L35 15 L30 25 L35 35 L25 35 L20 25 L15 35 L5 35 L10 25 L5 15 L15 15 Z" fill="rgba(0,180,216,0.05)"/></pattern></defs><rect width="400" height="400" fill="url(%23service-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* How It Works Section */
+.section:nth-child(3) {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.95)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="process-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="3" fill="rgba(0,180,216,0.08)"/><path d="M10 30 L50 30 M30 10 L30 50" stroke="rgba(0,180,216,0.05)" stroke-width="1"/></pattern></defs><rect width="1920" height="600" fill="url(%23process-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Benefits Section */
+.section:nth-child(4) {
+  background: linear-gradient(135deg, rgba(0, 180, 216, 0.05), rgba(72, 202, 228, 0.05)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><defs><pattern id="benefits-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="60" height="60" rx="8" fill="none" stroke="rgba(0,180,216,0.1)" stroke-width="2"/><circle cx="40" cy="40" r="5" fill="rgba(0,180,216,0.08)"/></pattern></defs><rect width="1920" height="800" fill="url(%23benefits-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Testimonials Section */
+.section:nth-child(5) {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.95)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="testimonial-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><text x="50" y="50" font-family="Arial" font-size="40" fill="rgba(0,180,216,0.03)" text-anchor="middle">"</text></pattern></defs><rect width="1920" height="600" fill="url(%23testimonial-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* CTA Section */
+.section:nth-child(6) {
+  background: linear-gradient(135deg, rgba(0, 180, 216, 0.9), rgba(0, 150, 199, 0.9)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="cta-pattern" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse"><polygon points="60,10 110,60 60,110 10,60" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="600" fill="url(%23cta-pattern)"/></svg>'),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><g opacity="0.1"><circle cx="100" cy="100" r="50" fill="white"/><circle cx="1820" cy="500" r="70" fill="white"/><circle cx="1500" cy="150" r="40" fill="white"/><circle cx="400" cy="450" r="60" fill="white"/></g></svg>');
+  background-size: cover, auto, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: fixed, scroll, fixed;
+}
+
+/* Home2 Specific Backgrounds */
+.hero-split {
+  background: linear-gradient(135deg, rgba(0, 180, 216, 0.95), rgba(0, 150, 199, 0.95)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><pattern id="hero2-pattern" x="0" y="0" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M75 25 L125 75 L75 125 L25 75 Z" fill="rgba(255,255,255,0.08)"/><circle cx="75" cy="75" r="10" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="1920" height="1080" fill="url(%23hero2-pattern)"/></svg>'),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><g opacity="0.08"><rect x="200" y="200" width="200" height="200" rx="20" fill="white" transform="rotate(15 300 300)"/><rect x="1500" y="600" width="150" height="150" rx="15" fill="white" transform="rotate(-20 1575 675)"/><circle cx="1000" cy="400" r="80" fill="white"/><circle cx="300" cy="800" r="60" fill="white"/></g></svg>');
+  background-size: cover, auto, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: fixed, scroll, fixed;
+}
+
+/* Interactive Service Cards Background */
+.service-card-interactive {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="interactive-pattern" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 5 L45 25 L25 45 L5 25 Z" fill="rgba(0,180,216,0.06)"/><circle cx="25" cy="25" r="3" fill="rgba(255,107,107,0.08)"/></pattern></defs><rect width="400" height="400" fill="url(%23interactive-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Success Stories Background */
+.success-story {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><pattern id="story-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40 10 L70 40 L40 70 L10 40 Z" fill="rgba(0,180,216,0.04)"/><text x="40" y="45" font-family="Arial" font-size="20" fill="rgba(0,180,216,0.06)" text-anchor="middle">⭐</text></pattern></defs><rect width="600" height="400" fill="url(%23story-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Trust Section Background */
+.section[style*="background: var(--gray-900)"] {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><defs><pattern id="trust-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><polygon points="50,10 90,50 50,90 10,50" fill="rgba(0,180,216,0.1)"/><circle cx="50" cy="50" r="5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="800" fill="url(%23trust-pattern)"/></svg>'),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><g opacity="0.05"><circle cx="200" cy="200" r="100" fill="white"/><circle cx="1720" cy="600" r="120" fill="white"/><rect x="800" y="300" width="200" height="200" rx="20" fill="white" transform="rotate(45 900 400)"/></g></svg>');
+  background-size: cover, auto, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: fixed, scroll, fixed;
+}
+
+/* Final CTA Background */
+.section[style*="background: linear-gradient(135deg, var(--accent)"] {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 82, 82, 0.9)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="final-cta-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><polygon points="40,15 65,40 40,65 15,40" fill="rgba(255,255,255,0.15)"/><circle cx="40" cy="40" r="8" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="600" fill="url(%23final-cta-pattern)"/></svg>'),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><g opacity="0.1"><circle cx="150" cy="150" r="80" fill="white"/><circle cx="1770" cy="450" r="100" fill="white"/><rect x="800" y="200" width="150" height="150" rx="15" fill="white" transform="rotate(30 875 275)"/></g></svg>');
+  background-size: cover, auto, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: fixed, scroll, fixed;
+}
+
+/* Body Background for all pages */
+body {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.5), rgba(255, 255, 255, 0.5)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2160"><defs><pattern id="body-pattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><circle cx="100" cy="100" r="3" fill="rgba(0,180,216,0.03)"/><path d="M50 100 L150 100 M100 50 L100 150" stroke="rgba(0,180,216,0.02)" stroke-width="1"/></pattern></defs><rect width="1920" height="2160" fill="url(%23body-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+  background-attachment: fixed, scroll;
+}
+
+/* Card Backgrounds */
+.card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="card-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="40" height="40" rx="5" fill="none" stroke="rgba(0,180,216,0.05)" stroke-width="1"/><circle cx="30" cy="30" r="2" fill="rgba(0,180,216,0.08)"/></pattern></defs><rect width="400" height="400" fill="url(%23card-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Footer Background */
+footer {
+  background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.95)),
+              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 200"><defs><pattern id="footer-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M50 20 L80 50 L50 80 L20 50 Z" fill="rgba(0,180,216,0.03)"/><circle cx="50" cy="50" r="3" fill="rgba(0,180,216,0.05)"/></pattern></defs><rect width="1920" height="200" fill="url(%23footer-pattern)"/></svg>');
+  background-size: cover, auto;
+  background-position: center, center;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Mobile Responsive Background Adjustments */
+@media (max-width: 768px) {
+  .hero,
+  .hero-split,
+  .section[style*="background: linear-gradient"],
+  body {
+    background-attachment: scroll;
+  }
+  
+  .service-card,
+  .card,
+  .service-card-interactive,
+  .success-story {
+    background-size: cover, 120%;
+  }
+  
+  .service-icon-large {
+    height: 200px;
+  }
+}

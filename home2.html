@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundromat App - Premium Laundry & Dry Cleaning Delivery</title>
+    <meta name="description" content="Premium laundry and dry cleaning delivery service. Free pickup, eco-friendly cleaning, on-time delivery. Schedule your pickup today!">
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Home 2 Specific Styles -->
+    <style>
+        .hero-split {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-split::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="10" cy="50" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="90" cy="30" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .hero-split-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4xl);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text {
+            color: white;
+        }
+        
+        .hero-text h1 {
+            color: white;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: var(--space-lg);
+            line-height: 1.1;
+        }
+        
+        .hero-text p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.25rem;
+            margin-bottom: var(--space-2xl);
+            line-height: 1.6;
+        }
+        
+        .hero-visual {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-xl);
+            padding: var(--space-3xl);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-xl);
+        }
+        
+        .hero-stat {
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: var(--space-xs);
+            color: white;
+        }
+        
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-white:hover {
+            background: var(--gray-50);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 1023px) {
+            .hero-split-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-2xl);
+                text-align: center;
+            }
+            
+            .hero-visual {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .hero-split {
+                padding: var(--space-2xl) 0;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-container">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <a href="index.html" class="logo">
+                        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00B4D8" />
+                                    <stop offset="100%" style="stop-color:#48CAE4" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
+                            <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
+                            <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        Laundromat App
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="home2.html" class="nav-link">Home 2</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="services.html" class="nav-link">Solutions</a>
+                    <a href="pricing.html" class="nav-link">Plans</a>
+                    <a href="how-it-works.html" class="nav-link">Process</a>
+                    <a href="about.html" class="nav-link">Our Story</a>
+                    <a href="contact.html" class="nav-link">Get in Touch</a>
+                </nav>
+                
+                <!-- Right Actions Section -->
+                <div class="nav-actions">
+                    <a href="register.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-nav-link">Home</a>
+            <a href="home2.html" class="mobile-nav-link">Home 2</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
+            <a href="services.html" class="mobile-nav-link">Solutions</a>
+            <a href="pricing.html" class="mobile-nav-link">Plans</a>
+            <a href="how-it-works.html" class="mobile-nav-link">Process</a>
+            <a href="about.html" class="mobile-nav-link">Our Story</a>
+            <a href="contact.html" class="mobile-nav-link">Get in Touch</a>
+            <a href="login.html" class="mobile-nav-link">Sign In</a>
+            <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign Up</a>
+        </nav>
+    </div>
+    
+    <!-- Hero Section - Split Layout -->
+    <section class="hero-split">
+        <div class="container">
+            <div class="hero-split-content">
+                <div class="hero-text animate-fade-in">
+                    <h1>Fresh Laundry, Delivered to Your Door</h1>
+                    <p>Transform your laundry routine with our premium pickup and delivery service. Eco-friendly cleaning, on-time delivery, and exceptional quality - all at your fingertips.</p>
+                    <div class="hero-actions">
+                        <a href="register.html" class="btn btn-white btn-large">Get Started</a>
+                        <a href="pricing.html" class="btn btn-outline btn-large">View Plans</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual animate-fade-in">
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">10K+</div>
+                            <div class="hero-stat-label">Happy Customers</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">50K+</div>
+                            <div class="hero-stat-label">Orders Delivered</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">98%</div>
+                            <div class="hero-stat-label">Satisfaction Rate</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number">24/7</div>
+                            <div class="hero-stat-label">Service Available</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Services Section -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-2xl">
+                <h2 class="animate-fade-in" style="font-size: 2.5rem; font-weight: 700; margin-bottom: var(--space-md);">Our Premium Services</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--gray-600);">Professional cleaning solutions with advanced technology and eco-friendly products.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 grid-cols-2">
+                <div class="service-card-interactive animate-fade-in" style="background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%); color: white; padding: var(--space-2xl); border-radius: var(--radius-xl); position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div style="position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: rgba(255, 255, 255, 0.1); border-radius: 50%; transform: scale(0); transition: transform 0.5s ease;"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-lg);">
+                            <img src="images/services/wash-fold.jpg" alt="Wash & Fold Premium" style="width: 800px; height: auto;">
+                        </div>
+                        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-md);">Wash & Fold Premium</h3>
+                        <p style="margin-bottom: var(--space-lg); opacity: 0.9;">Professional washing, drying, and folding with premium detergents and fabric softeners. Perfect for everyday laundry.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 1.25rem; font-weight: 700;">$1.99/lb</span>
+                            <span style="background: rgba(255, 255, 255, 0.2); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.875rem;">Most Popular</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card-interactive animate-fade-in" style="background: linear-gradient(135deg, var(--accent) 0%, #FF5252 100%); color: white; padding: var(--space-2xl); border-radius: var(--radius-xl); position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div style="position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: rgba(255, 255, 255, 0.1); border-radius: 50%; transform: scale(0); transition: transform 0.5s ease;"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-lg);">
+                            <img src="images/services/dry-cleaning.jpg" alt="Dry Cleaning Expert" style="width: 800px; height: auto;">
+                        </div>
+                        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-md);">Dry Cleaning Expert</h3>
+                        <p style="margin-bottom: var(--space-lg); opacity: 0.9;">Expert dry cleaning for delicate fabrics, suits, dresses, and formal wear. Specialized care for expensive garments.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 1.25rem; font-weight: 700;">From $12/item</span>
+                            <span style="background: rgba(255, 255, 255, 0.2); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.875rem;">Premium</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card-interactive animate-fade-in" style="background: linear-gradient(135deg, #48CAE4 0%, #00B4D8 100%); color: white; padding: var(--space-2xl); border-radius: var(--radius-xl); position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div style="position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: rgba(255, 255, 255, 0.1); border-radius: 50%; transform: scale(0); transition: transform 0.5s ease;"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-lg);">
+                            <img src="images/services/express.jpg" alt="Express Same-Day" style="width: 1000px; height: auto;">
+                        </div>
+                        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-md);">Express Same-Day</h3>
+                        <p style="margin-bottom: var(--space-lg); opacity: 0.9;">Need it fast? Same-day delivery for urgent laundry needs. Quick turnaround without compromising quality.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 1.25rem; font-weight: 700;">+$5 rush fee</span>
+                            <span style="background: rgba(255, 255, 255, 0.2); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.875rem;">Express</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="service-card-interactive animate-fade-in" style="background: linear-gradient(135deg, #90E0EF 0%, #00B4D8 100%); color: white; padding: var(--space-2xl); border-radius: var(--radius-xl); position: relative; overflow: hidden; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div style="position: absolute; top: -50%; right: -50%; width: 200%; height: 200%; background: rgba(255, 255, 255, 0.1); border-radius: 50%; transform: scale(0); transition: transform 0.5s ease;"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="width: 80px; height: 80px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-lg);">
+                            <img src="images/services/ironing.jpg" alt="Ironing & Pressing" style="width: 800px; height: auto;">
+                        </div>
+                        <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--space-md);">Ironing & Pressing</h3>
+                        <p style="margin-bottom: var(--space-lg); opacity: 0.9;">Perfect ironing and pressing for a crisp, professional look. Ideal for business attire and special occasions.</p>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 1.25rem; font-weight: 700;">$3/item</span>
+                            <span style="background: rgba(255, 255, 255, 0.2); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.875rem;">Detail</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <!-- Customer Success Stories -->
+    <section class="section">
+        <div class="container">
+            <div class="text-center mb-2xl">
+                <h2 class="animate-fade-in" style="font-size: 2.5rem; font-weight: 700; margin-bottom: var(--space-md);">Success Stories</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto; font-size: 1.125rem; color: var(--gray-600);">Real stories from customers who transformed their laundry routine with Laundromat App.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 grid-cols-2">
+                <div class="success-story animate-fade-in" style="background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 10%, white 30%); padding: var(--space-2xl); border-radius: var(--radius-xl); position: relative; overflow: hidden;">
+                    <div style="display: flex; align-items: start; gap: var(--space-xl);">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.5rem; flex-shrink: 0;">MK</div>
+                        <div style="flex: 1;">
+                            <div style="margin-bottom: var(--space-md);">
+                                <h3 style="color: var(--primary); margin-bottom: var(--space-xs);">Maria Kim</h3>
+                                <p style="color: var(--gray-600); font-size: 0.875rem;">Working Mom of Two</p>
+                            </div>
+                            <div style="margin-bottom: var(--space-lg);">
+                                <div style="color: var(--accent); font-size: 1.25rem; margin-bottom: var(--space-sm);">⭐⭐⭐⭐⭐</div>
+                                <p style="color: var(--gray-700); line-height: 1.6; font-style: italic;">"As a busy working mom, Laundromat App has been a game-changer. I save 6 hours every week that I now spend with my kids. The quality is amazing and the convenience is unmatched!"</p>
+                            </div>
+                            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                                <span style="background: var(--primary-light); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem;">⏰ 8 months user</span>
+                                <span style="background: var(--primary-light); color: var(--primary); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem;">👨‍👩‍👧‍👦 Family plan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="success-story animate-fade-in" style="background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 10%, white 30%); padding: var(--space-2xl); border-radius: var(--radius-xl); position: relative; overflow: hidden;">
+                    <div style="display: flex; align-items: start; gap: var(--space-xl);">
+                        <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--accent) 0%, #FF5252 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.5rem; flex-shrink: 0;">RT</div>
+                        <div style="flex: 1;">
+                            <div style="margin-bottom: var(--space-md);">
+                                <h3 style="color: var(--accent); margin-bottom: var(--space-xs);">Robert Thompson</h3>
+                                <p style="color: var(--gray-600); font-size: 0.875rem;">Fitness Enthusiast</p>
+                            </div>
+                            <div style="margin-bottom: var(--space-lg);">
+                                <div style="color: var(--accent); font-size: 1.25rem; margin-bottom: var(--space-sm);">⭐⭐⭐⭐⭐</div>
+                                <p style="color: var(--gray-700); line-height: 1.6; font-style: italic;">"I go through 3-4 workout outfits per week. The express service is perfect for my gym clothes. Fresh, clean, and ready when I need them. Highly recommend!"</p>
+                            </div>
+                            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                                <span style="background: var(--accent-light); color: var(--accent); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem;">⏰ 6 months user</span>
+                                <span style="background: var(--accent-light); color: var(--accent); padding: 0.25rem 0.75rem; border-radius: var(--radius-full); font-size: 0.75rem;">🏃‍♂️ Express user</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Badges & Statistics -->
+    <section class="section" style="background: var(--gray-900); color: white;">
+        <div class="container">
+            <div class="text-center mb-2xl">
+                <h2 class="animate-fade-in" style="color: white; font-size: 2.5rem; font-weight: 700; margin-bottom: var(--space-md);">Trusted by Thousands</h2>
+                <p class="animate-fade-in" style="color: rgba(255, 255, 255, 0.9); max-width: 600px; margin: 0 auto; font-size: 1.125rem;">Join the growing community of satisfied customers who rely on Laundromat App for their laundry needs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 grid-cols-2 grid-cols-4" style="margin-bottom: var(--space-3xl);">
+                <div class="text-center animate-fade-in">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: var(--space-sm);">10,000+</div>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Happy Customers</p>
+                </div>
+                
+                <div class="text-center animate-fade-in">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: var(--space-sm);">50,000+</div>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Orders Completed</p>
+                </div>
+                
+                <div class="text-center animate-fade-in">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: var(--space-sm);">4.9★</div>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Average Rating</p>
+                </div>
+                
+                <div class="text-center animate-fade-in">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary); margin-bottom: var(--space-sm);">100%</div>
+                    <p style="color: rgba(255, 255, 255, 0.8);">Eco-Friendly</p>
+                </div>
+            </div>
+            
+            <!-- Trust Badges -->
+            <div style="display: flex; justify-content: center; align-items: center; gap: var(--space-xl); flex-wrap: wrap;">
+                <div class="animate-fade-in" style="text-align: center;">
+                    <div style="width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md); border: 2px solid rgba(255, 255, 255, 0.2);">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.8);">Premium Quality</p>
+                </div>
+                
+                <div class="animate-fade-in" style="text-align: center;">
+                    <div style="width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md); border: 2px solid rgba(255, 255, 255, 0.2);">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.8);">Secure & Insured</p>
+                </div>
+                
+                <div class="animate-fade-in" style="text-align: center;">
+                    <div style="width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md); border: 2px solid rgba(255, 255, 255, 0.2);">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.8);">24/7 Support</p>
+                </div>
+                
+                <div class="animate-fade-in" style="text-align: center;">
+                    <div style="width: 100px; height: 100px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-md); border: 2px solid rgba(255, 255, 255, 0.2);">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.8);">Satisfaction Guaranteed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Final CTA with Urgency -->
+    <section class="section" style="background: linear-gradient(135deg, var(--accent) 0%, #FF5252 100%); color: white;">
+        <div class="container text-center">
+            <div class="animate-fade-in">
+                <div style="background: rgba(255, 255, 255, 0.2); padding: var(--space-sm) var(--space-lg); border-radius: var(--radius-full); display: inline-block; margin-bottom: var(--space-lg);">
+                    <span style="font-weight: 600; font-size: 0.875rem;">🔥 LIMITED TIME OFFER</span>
+                </div>
+                <h2 style="color: white; font-size: 2.5rem; font-weight: 700; margin-bottom: var(--space-lg);">Get 50% Off Your First Order</h2>
+                <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.125rem; margin-bottom: var(--space-xl); max-width: 600px; margin-left: auto; margin-right: auto;">New customers enjoy 50% off their first laundry service. Experience the convenience of professional laundry at half the price!</p>
+                
+                <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; margin-bottom: var(--space-xl);">
+                    <a href="register.html" class="btn btn-large" style="background: white; color: var(--accent); font-weight: 600; box-shadow: var(--shadow-lg);">Claim Your Discount</a>
+                    <a href="how-it-works.html" class="btn btn-large btn-secondary" style="border-color: white; color: white; background: transparent;">Learn More</a>
+                </div>
+                
+                <div style="display: flex; justify-content: center; gap: var(--space-xl); flex-wrap: wrap; margin-bottom: var(--space-lg);">
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: white;">50% OFF</div>
+                        <div style="color: rgba(255, 255, 255, 0.8); font-size: 0.875rem;">First Order Only</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: white;">24HR</div>
+                        <div style="color: rgba(255, 255, 255, 0.8); font-size: 0.875rem;">Fast Delivery</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: white;">FREE</div>
+                        <div style="color: rgba(255, 255, 255, 0.8); font-size: 0.875rem;">Pickup & Delivery</div>
+                    </div>
+                </div>
+                
+                <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.8);">Use code: <strong style="color: white;">FIRST50</strong> • Valid for new customers only • Offer expires soon</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="section" style="background: var(--gray-50); padding-top: var(--space-3xl); padding-bottom: var(--space-xl);">
+        <div class="container">
+            <div class="text-center" style="padding-top: var(--space-xl); border-top: 1px solid var(--gray-200);">
+                <p style="color: var(--gray-600);">&copy; 2026 Laundromat App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

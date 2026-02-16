@@ -1,59 +1,79 @@
-// ===== LAUNDROMAT APP - PREMIUM LAUNDRY SERVICE =====
+// ===== LAUNDROMAN - PREMIUM LAUNDRY SERVICE =====
 // Design quality should be strong enough to be sold as a premium UI kit
 
-// ===== MOBILE MENU =====
-class MobileMenu {
+// ===== BOOTSTRAP NAVBAR ENHANCEMENTS =====
+class BootstrapNavbar {
   constructor() {
-    this.toggle = document.querySelector('.mobile-menu-toggle');
-    this.menu = document.querySelector('.mobile-menu');
-    this.overlay = document.querySelector('.mobile-menu-overlay');
-    this.isOpen = false;
+    this.navbar = document.querySelector('.navbar');
+    this.lastScrollY = window.scrollY;
+    this.ticking = false;
     
     this.init();
   }
   
   init() {
-    if (this.toggle) {
-      this.toggle.addEventListener('click', () => this.toggleMenu());
+    if (this.navbar) {
+      window.addEventListener('scroll', () => this.onScroll());
+      
+      // Set active nav link based on current page
+      this.setActiveNavLink();
+      
+      // Handle navbar collapse on mobile after link click
+      this.handleMobileNavClick();
+    }
+  }
+  
+  onScroll() {
+    if (!this.ticking) {
+      requestAnimationFrame(() => this.updateNavbar());
+      this.ticking = true;
+    }
+  }
+  
+  updateNavbar() {
+    const currentScrollY = window.scrollY;
+    
+    if (currentScrollY > 100) {
+      this.navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+      this.navbar.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
+    } else {
+      this.navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+      this.navbar.style.boxShadow = 'none';
     }
     
-    if (this.overlay) {
-      this.overlay.addEventListener('click', () => this.closeMenu());
-    }
+    this.lastScrollY = currentScrollY;
+    this.ticking = false;
+  }
+  
+  setActiveNavLink() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
     
-    // Close menu on escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && this.isOpen) {
-        this.closeMenu();
+    navLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
       }
     });
+  }
+  
+  handleMobileNavClick() {
+    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    const collapse = document.querySelector('.navbar-collapse');
     
-    // Prevent body scroll when menu is open
-    this.updateBodyScroll();
-  }
-  
-  toggleMenu() {
-    this.isOpen ? this.closeMenu() : this.openMenu();
-  }
-  
-  openMenu() {
-    this.isOpen = true;
-    this.menu.classList.add('active');
-    this.overlay.classList.add('active');
-    this.toggle.classList.add('active');
-    this.updateBodyScroll();
-  }
-  
-  closeMenu() {
-    this.isOpen = false;
-    this.menu.classList.remove('active');
-    this.overlay.classList.remove('active');
-    this.toggle.classList.remove('active');
-    this.updateBodyScroll();
-  }
-  
-  updateBodyScroll() {
-    document.body.style.overflow = this.isOpen ? 'hidden' : '';
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        // Close mobile menu after clicking a link
+        if (window.innerWidth < 992 && collapse) {
+          const bsCollapse = new bootstrap.Collapse(collapse, {
+            toggle: false
+          });
+          bsCollapse.hide();
+        }
+      });
+    });
   }
 }
 
@@ -76,45 +96,6 @@ class SmoothScroll {
         }
       });
     });
-  }
-}
-
-// ===== HEADER SCROLL EFFECT =====
-class HeaderScroll {
-  constructor() {
-    this.header = document.querySelector('.header');
-    this.lastScrollY = window.scrollY;
-    this.ticking = false;
-    
-    this.init();
-  }
-  
-  init() {
-    if (this.header) {
-      window.addEventListener('scroll', () => this.onScroll());
-    }
-  }
-  
-  onScroll() {
-    if (!this.ticking) {
-      requestAnimationFrame(() => this.updateHeader());
-      this.ticking = true;
-    }
-  }
-  
-  updateHeader() {
-    const currentScrollY = window.scrollY;
-    
-    if (currentScrollY > 100) {
-      this.header.style.background = 'rgba(255, 255, 255, 0.98)';
-      this.header.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
-    } else {
-      this.header.style.background = 'rgba(255, 255, 255, 0.95)';
-      this.header.style.boxShadow = 'none';
-    }
-    
-    this.lastScrollY = currentScrollY;
-    this.ticking = false;
   }
 }
 
@@ -236,6 +217,16 @@ class FormValidation {
   }
 }
 
+// ===== EXPORT FOR EXTERNAL USE =====
+window.Laundroman = {
+  BootstrapNavbar,
+  FormValidation,
+  Tabs,
+  Modal,
+  ScrollToTop,
+  Utils
+};
+
 // ===== ANIMATION ON SCROLL =====
 class ScrollAnimations {
   constructor() {
@@ -354,10 +345,11 @@ class Modal {
 // ===== INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize components
-  new MobileMenu();
+  new BootstrapNavbar();
   new SmoothScroll();
-  new HeaderScroll();
+  Utils.initMobileMenu();
   new ScrollAnimations();
+  new ScrollToTop();
   
   // Initialize forms
   document.querySelectorAll('form').forEach(form => {
@@ -374,6 +366,63 @@ document.addEventListener('DOMContentLoaded', () => {
     new Modal(trigger);
   });
 });
+
+// ===== SCROLL TO TOP BUTTON =====
+class ScrollToTop {
+  constructor() {
+    this.button = null;
+    this.threshold = 300;
+    this.init();
+  }
+  
+  init() {
+    this.createButton();
+    this.bindEvents();
+  }
+  
+  createButton() {
+    this.button = document.createElement('button');
+    this.button.className = 'scroll-to-top';
+    this.button.innerHTML = `
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 15l-6-6-6 6"/>
+      </svg>
+    `;
+    this.button.setAttribute('aria-label', 'Scroll to top');
+    document.body.appendChild(this.button);
+  }
+  
+  bindEvents() {
+    // Show/hide button on scroll
+    window.addEventListener('scroll', () => this.toggleButton());
+    
+    // Scroll to top on click
+    this.button.addEventListener('click', () => this.scrollToTop());
+    
+    // Keyboard support
+    this.button.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        this.scrollToTop();
+      }
+    });
+  }
+  
+  toggleButton() {
+    if (window.scrollY > this.threshold) {
+      this.button.classList.add('show');
+    } else {
+      this.button.classList.remove('show');
+    }
+  }
+  
+  scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  }
+}
 
 // ===== UTILITY FUNCTIONS =====
 const Utils = {
@@ -413,23 +462,53 @@ const Utils = {
   isMobile() {
     return this.getViewportWidth() < 768;
   },
-  
+
   // Check if tablet
   isTablet() {
     return this.getViewportWidth() >= 768 && this.getViewportWidth() < 1024;
+  },
+
+  // Mobile Menu functionality
+  initMobileMenu() {
+    const mobileMenuToggle = document.querySelector('.navbar-toggler');
+    const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const mobileMenuClose = document.querySelector('.mobile-menu-close');
+
+    if (mobileMenuToggle && mobileMenuOverlay && mobileMenu && mobileMenuClose) {
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenuOverlay.classList.add('show');
+        mobileMenu.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      });
+
+      mobileMenuClose.addEventListener('click', () => {
+        mobileMenuOverlay.classList.remove('show');
+        mobileMenu.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+
+      // Close menu when clicking on overlay
+      mobileMenuOverlay.addEventListener('click', () => {
+        mobileMenuOverlay.classList.remove('show');
+        mobileMenu.classList.remove('show');
+        document.body.style.overflow = '';
+      });
+
+      // Close menu when clicking on links
+      const mobileLinks = mobileMenu.querySelectorAll('.mobile-nav-link');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenuOverlay.classList.remove('show');
+          mobileMenu.classList.remove('show');
+          document.body.style.overflow = '';
+        });
+      });
+    }
   },
   
   // Check if desktop
   isDesktop() {
     return this.getViewportWidth() >= 1024;
   }
-};
-
-// ===== EXPORT FOR EXTERNAL USE =====
-window.LaundromatApp = {
-  MobileMenu,
-  FormValidation,
-  Tabs,
-  Modal,
-  Utils
 };

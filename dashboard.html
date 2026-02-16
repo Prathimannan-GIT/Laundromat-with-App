@@ -597,12 +597,12 @@
                     </svg>
                     Notifications
                 </a>
-                <a href="#" class="sidebar-link">
+                <a href="login.html" class="sidebar-link" onclick="handleLogout(event)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3"/>
                         <path d="M12 1v6m0 6v6m4.22-13.22l4.24 4.24M1.54 9.96l4.24 4.24M1.54 14.04l4.24-4.24M18.46 14.04l4.24-4.24"/>
                     </svg>
-                    Settings
+                    Logout
                 </a>
                 <a href="index.html" class="sidebar-link" style="margin-top: var(--space-xl); color: var(--accent);">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1071,7 +1071,7 @@
             }
             
             switchSection(clickedLink) {
-                // Get the target section from the link text
+                // Get the target section from link text
                 const linkText = clickedLink.textContent.trim();
                 let targetSectionId = '';
                 
@@ -1082,14 +1082,8 @@
                     case 'Orders':
                         targetSectionId = 'orders-section';
                         break;
-                    case 'Schedule Pickup':
+                    case 'Schedule':
                         targetSectionId = 'schedule-section';
-                        break;
-                    case 'Active Services':
-                        targetSectionId = 'services-section';
-                        break;
-                    case 'Billing':
-                        targetSectionId = 'billing-section';
                         break;
                     case 'Addresses':
                         targetSectionId = 'addresses-section';
@@ -1100,54 +1094,123 @@
                     case 'Settings':
                         targetSectionId = 'settings-section';
                         break;
-                    default:
+                    case 'Logout':
+                        this.handleLogout();
                         return;
                 }
                 
+                // Switch to the target section
+                this.switchToSection(targetSectionId);
+            }
+            
+            switchToSection(targetSectionId) {
                 // Hide all sections
                 this.sections.forEach(section => {
                     section.style.display = 'none';
-                    section.classList.remove('active');
                 });
                 
                 // Show target section
                 const targetSection = document.getElementById(targetSectionId);
                 if (targetSection) {
                     targetSection.style.display = 'block';
-                    targetSection.classList.add('active');
                 }
                 
                 // Update active link
+                this.updateActiveLink(targetSectionId);
+            }
+            
+            updateActiveLink(targetSectionId) {
                 this.sidebarLinks.forEach(link => {
                     link.classList.remove('active');
                 });
-                clickedLink.classList.add('active');
                 
-                // Close mobile sidebar after selection
-                if (window.innerWidth < 1024) {
-                    document.getElementById('sidebar').classList.remove('active');
+                // Find and activate the corresponding link
+                this.sidebarLinks.forEach(link => {
+                    const linkText = link.textContent.trim();
+                    let isActive = false;
+                    
+                    switch(linkText) {
+                        case 'Overview':
+                            isActive = targetSectionId === 'overview-section';
+                            break;
+                        case 'Orders':
+                            isActive = targetSectionId === 'orders-section';
+                            break;
+                        case 'Schedule':
+                            isActive = targetSectionId === 'schedule-section';
+                            break;
+                        case 'Addresses':
+                            isActive = targetSectionId === 'addresses-section';
+                            break;
+                        case 'Notifications':
+                            isActive = targetSectionId === 'notifications-section';
+                            break;
+                        case 'Settings':
+                            isActive = targetSectionId === 'settings-section';
+                            break;
+                    }
+                    
+                    if (isActive) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            handleLogout() {
+                // Clear any stored user data
+                localStorage.removeItem('userToken');
+                localStorage.removeItem('userData');
+                
+                // Show confirmation
+                if (confirm('Are you sure you want to logout?')) {
+                    // Redirect to login page
+                    window.location.href = 'login.html';
                 }
             }
         }
         
-        // Initialize dashboard navigation
+        // Logout function for global access
+        function handleLogout(event) {
+            event.preventDefault();
+            
+            // Clear any stored user data
+            localStorage.removeItem('userToken');
+            localStorage.removeItem('userData');
+            
+            // Show confirmation
+            if (confirm('Are you sure you want to logout?')) {
+                // Redirect to login page
+                window.location.href = 'login.html';
+            }
+        }
+        
+        // Initialize dashboard
         document.addEventListener('DOMContentLoaded', () => {
             new DashboardNavigation();
         });
         
-        // Mobile sidebar toggle
-        document.getElementById('mobileSidebarToggle').addEventListener('click', function() {
-            document.getElementById('sidebar').classList.toggle('active');
-        });
+        // Responsive sidebar toggle
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const mainContent = document.querySelector('.main-content');
+            
+            if (sidebar && mainContent) {
+                sidebar.classList.toggle('collapsed');
+                mainContent.classList.toggle('expanded');
+            }
+        }
         
-        // Show mobile menu toggle on smaller screens
+        // Check screen size and adjust layout
         function checkScreenSize() {
-            const toggle = document.getElementById('mobileSidebarToggle');
-            if (window.innerWidth < 1024) {
-                toggle.style.display = 'block';
-            } else {
-                toggle.style.display = 'none';
-                document.getElementById('sidebar').classList.remove('active');
+            const sidebar = document.querySelector('.sidebar');
+            const mainContent = document.querySelector('.main-content');
+            
+            if (window.innerWidth < 768 && sidebar && mainContent) {
+                sidebar.classList.add('mobile');
+                mainContent.classList.add('mobile');
+            } else if (sidebar && mainContent) {
+                sidebar.classList.remove('mobile');
+                mainContent.classList.remove('mobile');
             }
         }
         

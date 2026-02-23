@@ -1514,6 +1514,130 @@ textarea:focus {
   }
 }
 
+/* 360px Mobile View - Footer & Newsletter Fixes */
+@media (max-width: 360px) {
+  /* Footer headings - ensure single line and left alignment */
+  .footer h5,
+  .footer .h5 {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 0.95rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: var(--space-sm) !important;
+    text-align: left !important;
+  }
+  
+  /* Newsletter form layout fix */
+  .newsletter-form {
+    margin-bottom: var(--space-md) !important;
+  }
+  
+  .newsletter-form .input-group {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--space-sm) !important;
+    width: 100% !important;
+  }
+  
+  .newsletter-form .form-control {
+    width: 100% !important;
+    min-height: 44px !important;
+    font-size: 14px !important;
+    padding: 0.75rem !important;
+    border-radius: var(--radius-md) !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .newsletter-form .btn {
+    width: 100% !important;
+    min-height: 44px !important;
+    font-size: 14px !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: var(--radius-md) !important;
+    white-space: nowrap !important;
+  }
+  
+  /* Social media icons - smaller spacing */
+  .social-icon {
+    width: 35px !important;
+    height: 35px !important;
+    margin: 0 2px !important;
+  }
+  
+  .social-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  
+  /* Footer link adjustments */
+  .footer-link {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    padding: 2px 0 !important;
+  }
+  
+  /* Footer description text */
+  .footer p {
+    font-size: 0.85rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: var(--space-sm) !important;
+  }
+  
+  /* Footer statistics */
+  .footer .row.g-3 {
+    gap: var(--space-sm) !important;
+  }
+  
+  .footer .text-center h5 {
+    font-size: 0.9rem !important;
+    margin-bottom: 2px !important;
+  }
+  
+  .footer .text-center p {
+    font-size: 0.75rem !important;
+    margin: 0 !important;
+  }
+  
+  /* Key features - smaller text */
+  .footer .d-flex.flex-column.gap-2 {
+    gap: var(--space-xs) !important;
+  }
+  
+  .footer .d-flex.flex-column.gap-2 small {
+    font-size: 0.75rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  /* Bottom footer adjustments */
+  .footer .border-top {
+    padding-top: var(--space-md) !important;
+    margin-top: var(--space-lg) !important;
+  }
+  
+  .footer .border-top p {
+    font-size: 0.75rem !important;
+    text-align: center !important;
+    margin-bottom: var(--space-sm) !important;
+  }
+  
+  .footer .border-top .col-md-6:last-child {
+    text-align: center !important;
+    margin-top: var(--space-sm) !important;
+  }
+  
+  .footer .border-top small {
+    font-size: 0.7rem !important;
+  }
+  
+  /* Payment icons - smaller */
+  .footer .border-top svg {
+    width: 28px !important;
+    height: 18px !important;
+    margin: 0 2px !important;
+  }
+}
+
 /* ===== PRINT STYLES ===== */
 @media print {
   .navbar {

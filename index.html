@@ -56,9 +56,6 @@
                         <a class="nav-link" href="home2.html">Home 2</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="dashboard.html">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link" href="services.html">Solutions</a>
                     </li>
                     <li class="nav-item">
@@ -72,6 +69,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="contact.html">Touch</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
                     </li>
                 </ul>
 
@@ -90,12 +90,12 @@
         <nav class="mobile-nav">
             <a href="index.html" class="mobile-nav-link active">Home</a>
             <a href="home2.html" class="mobile-nav-link">Home 2</a>
-            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
             <a href="services.html" class="mobile-nav-link">Solutions</a>
             <a href="pricing.html" class="mobile-nav-link">Plans</a>
             <a href="how-it-works.html" class="mobile-nav-link">Process</a>
             <a href="about.html" class="mobile-nav-link">Our Story</a>
             <a href="contact.html" class="mobile-nav-link">Get in Touch</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
             <a href="login.html" class="mobile-nav-link">Sign In</a>
             <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign Up</a>
         </nav>
@@ -174,35 +174,52 @@
     </section>
     
     <!-- How It Works Section -->
-    <section class="section">
+    <section class="section" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
         <div class="container">
             <div class="text-center mb-2xl">
-                <h2 class="animate-fade-in">How It Works</h2>
-                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Get fresh laundry in three simple steps. Schedule, we pickup, we deliver.</p>
+                <h2 class="animate-fade-in" style="color: var(--gray-900); font-weight: 700; font-size: 2.5rem; margin-bottom: var(--space-md);">How It Works</h2>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto; color: var(--gray-700); font-size: 1.125rem; line-height: 1.6;">Get fresh laundry in three simple steps. Schedule, we pickup, we deliver.</p>
             </div>
             
             <div class="row justify-content-center g-4">
                 <div class="col-lg-4 col-md-6">
-                    <div class="text-center animate-fade-in">
-                        
-                        <h3>1. Schedule Pickup</h3>
-                        <p>Book your pickup online or through our app. Choose a time that works for your schedule.</p>
+                    <div class="text-center animate-fade-in" style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
+                        <div class="mb-4" style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                                <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">1. Schedule Pickup</h3>
+                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Book your pickup online or through our app. Choose a time that works for your schedule.</p>
                     </div>
                 </div>
                 
                 <div class="col-lg-4 col-md-6">
-                    <div class="text-center animate-fade-in">
-                        
-                        <h3>2. We Clean</h3>
-                        <p>Our professional team handles your laundry with eco-friendly products and premium care.</p>
+                    <div class="text-center animate-fade-in" style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
+                        <div class="mb-4" style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
+                                <path d="M2 17L12 22L22 17"/>
+                                <path d="M2 12L12 17L22 12"/>
+                            </svg>
+                        </div>
+                        <h3 style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">2. We Clean</h3>
+                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Our professional team handles your laundry with eco-friendly products and premium care.</p>
                     </div>
                 </div>
                 
                 <div class="col-lg-4 col-md-6">
-                    <div class="text-center animate-fade-in">
-                        
-                        <h3>3. Fast Delivery</h3>
-                        <p>Fresh, clean laundry delivered right to your door at your scheduled time.</p>
+                    <div class="text-center animate-fade-in" style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
+                        <div class="mb-4" style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"/>
+                                <polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/>
+                                <circle cx="5.5" cy="18.5" r="2.5"/>
+                                <circle cx="18.5" cy="18.5" r="2.5"/>
+                            </svg>
+                        </div>
+                        <h3 style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">3. Fast Delivery</h3>
+                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Fresh, clean laundry delivered right to your door at your scheduled time.</p>
                     </div>
                 </div>
             </div>

@@ -88,6 +88,14 @@
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: var(--space-2xl);
             margin-bottom: var(--space-4xl);
+            justify-items: center;
+        }
+        
+        /* Center the last card when there's an odd number of cards */
+        .pricing-grid > :last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+            max-width: 320px;
+            justify-self: center;
         }
         
         .pricing-card {
@@ -282,6 +290,20 @@
                 font-size: 2.5rem;
             }
         }
+        
+        /* 1440px specific - Center Business card when there are 4 cards */
+        @media (min-width: 1200px) and (max-width: 1600px) {
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr);
+                justify-items: center;
+            }
+            
+            /* Center the Business card (4th card) */
+            .pricing-grid > :nth-child(4) {
+                grid-column: 2 / 3;
+                justify-self: center;
+            }
+        }
     </style>
 </head>
 <body>
@@ -412,6 +434,10 @@
                     <ul class="plan-features">
                         <li>Up to 20 lbs per month</li>
                         <li>Free pickup & delivery</li>
+                        <li>All services included</li>
+                        <li>24-hour turnaround</li>
+                        <li>Mobile app access</li>
+                        <li>Unlimited express delivery</li>
                         <li>Wash & fold service</li>
                         <li>7-day turnaround</li>
                         <li>Mobile app access</li>
@@ -442,6 +468,10 @@
                         <li>Mobile app access</li>
                         <li>Express delivery (2x/month)</li>
                         <li>Priority support</li>
+                        <li>All services included</li>
+                        <li>24-hour turnaround</li>
+                        <li>Mobile app access</li>
+                        <li>Unlimited express delivery</li>
                     </ul>
                     
                     <a href="register.html" class="btn btn-primary plan-cta">Get Started</a>
@@ -489,7 +519,7 @@
                     
                     <ul class="plan-features">
                         <li>Up to 500 lbs per month</li>
-                        <li>Free pickup & delivery</li>
+                        <li>Free pickup & delivery every month in daily basis</li>
                         <li>All services included</li>
                         <li>Same-day turnaround</li>
                         <li>Mobile app access</li>

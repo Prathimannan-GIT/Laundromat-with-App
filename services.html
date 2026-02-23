@@ -237,6 +237,23 @@
                 min-height: 280px;
             }
         }
+        
+        /* 1440px specific - 3x3 grid for process cards */
+        @media (min-width: 1200px) and (max-width: 1600px) {
+            .process-steps {
+                grid-template-columns: repeat(3, 1fr);
+                gap: var(--space-xl);
+                justify-items: center;
+            }
+            
+            /* Position cards in 3x3 grid */
+            .process-steps > :nth-child(1) { grid-row: 1; grid-column: 1; }
+            .process-steps > :nth-child(2) { grid-row: 1; grid-column: 2; }
+            .process-steps > :nth-child(3) { grid-row: 1; grid-column: 3; }
+            .process-steps > :nth-child(4) { grid-row: 2; grid-column: 1; }
+            .process-steps > :nth-child(5) { grid-row: 2; grid-column: 2; }
+            .process-steps > :nth-child(6) { grid-row: 2; grid-column: 3; }
+        }
     </style>
 </head>
 <body>
@@ -275,10 +292,7 @@
                         <a class="nav-link" href="home2.html">Home 2</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="dashboard.html">Dashboard</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="services.html">Solutions</a>
+                        <a class="nav-link" href="services.html" class="active">Solutions</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="pricing.html">Plans</a>
@@ -291,6 +305,9 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="contact.html">Touch</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard.html">Dashboard</a>
                     </li>
                 </ul>
 
@@ -309,12 +326,12 @@
         <nav class="mobile-nav">
             <a href="index.html" class="mobile-nav-link">Home</a>
             <a href="home2.html" class="mobile-nav-link">Home 2</a>
-            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
             <a href="services.html" class="mobile-nav-link active">Solutions</a>
             <a href="pricing.html" class="mobile-nav-link">Plans</a>
             <a href="how-it-works.html" class="mobile-nav-link">Process</a>
             <a href="about.html" class="mobile-nav-link">Story</a>
             <a href="contact.html" class="mobile-nav-link">Touch</a>
+            <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
             <a href="login.html" class="mobile-nav-link">Sign In</a>
             <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign Up</a>
             

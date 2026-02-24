@@ -1,25 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Laundroman - Premium Laundry & Dry Cleaning Delivery</title>
-    <meta name="description" content="Premium laundry and dry cleaning delivery service. Free pickup, eco-friendly cleaning, on-time delivery. Schedule your pickup today!">
-    
+    <meta name="description"
+        content="Premium laundry and dry cleaning delivery service. Free pickup, eco-friendly cleaning, on-time delivery. Schedule your pickup today!">
+
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <!-- CSS -->
     <link rel="stylesheet" href="css/styles.css">
-    
+
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2300B4D8' /><stop offset='100%25' style='stop-color:%2348CAE4' /></linearGradient></defs><circle cx='16' cy='16' r='14' fill='url(%23grad)'/><path d='M12 10 L20 10 L20 22 L12 22 Z' fill='white' stroke='white' stroke-width='2'/><path d='M14 14 L18 14 M14 17 L18 17' stroke='%2300B4D8' stroke-width='2' stroke-linecap='round'/></svg>">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2300B4D8' /><stop offset='100%25' style='stop-color:%2348CAE4' /></linearGradient></defs><circle cx='16' cy='16' r='14' fill='url(%23grad)'/><path d='M12 10 L20 10 L20 22 L12 22 Z' fill='white' stroke='white' stroke-width='2'/><path d='M14 14 L18 14 M14 17 L18 17' stroke='%2300B4D8' stroke-width='2' stroke-linecap='round'/></svg>">
 </head>
+
 <body>
     <!-- Header -->
     <nav class="navbar navbar-expand-lg navbar-light fixed-top">
@@ -29,19 +33,20 @@
                 <svg class="logo-icon me-2" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <defs>
                         <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" style="stop-color:#00B4D8" />
+                            <stop offset="0%" style="stop-color:var(--primary)" />
                             <stop offset="100%" style="stop-color:#48CAE4" />
                         </linearGradient>
                     </defs>
-                    <circle cx="16" cy="16" r="14" fill="url(#logoGrad)"/>
-                    <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
-                    <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="14" fill="url(#logoGrad)" />
+                    <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2" />
+                    <path d="M14 14 L18 14 M14 17 L18 17" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
                 </svg>
                 Laundroman
             </a>
 
             <!-- Mobile toggle button -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -83,7 +88,7 @@
             </div>
         </div>
     </nav>
-    
+
     <!-- Mobile Menu -->
     <div class="mobile-menu-overlay"></div>
     <div class="mobile-menu">
@@ -97,22 +102,26 @@
             <a href="contact.html" class="mobile-nav-link">Get in Touch</a>
             <a href="dashboard.html" class="mobile-nav-link">Dashboard</a>
             <a href="login.html" class="mobile-nav-link">Sign In</a>
-            <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign Up</a>
+            <a href="register.html" class="mobile-nav-link btn btn-primary" style="margin-top: var(--space-md);">Sign
+                Up</a>
         </nav>
         <button class="mobile-menu-close" onclick="closeMobileMenu()">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
         </button>
     </div>
-    
+
     <!-- Hero Section -->
-    <section class="hero" style="background: linear-gradient(rgba(0, 180, 216, 0.9), rgba(0, 150, 199, 0.9)), url('images/hero/laundry-hero.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
+    <section class="hero"
+        style="background: linear-gradient(rgba(0, 180, 216, 0.8), rgba(0, 150, 199, 0.8)), url('https://images.squarespace-cdn.com/content/v1/636fd93bb20ae968f91ece82/1713559561523-ZMLEUZPF6QSLVBM9GKYQ/laundry_service_near_downtown_long_beach.jpg'); background-size: cover; background-position: center; background-attachment: fixed;">
         <div class="container">
             <div class="hero-content animate-fade-in">
                 <h1 class="hero-title">Premium Laundry & Dry Cleaning Delivery</h1>
-                <p class="hero-subtitle">Free pickup, eco-friendly cleaning, and on-time delivery. Experience the convenience of professional laundry service at your fingertips.</p>
+                <p class="hero-subtitle">Free pickup, eco-friendly cleaning, and on-time delivery. Experience the
+                    convenience of professional laundry service at your fingertips.</p>
                 <div class="hero-actions">
                     <a href="register.html" class="btn btn-primary btn-large">Schedule a Pickup</a>
                     <a href="how-it-works.html" class="btn btn-secondary btn-large">How It Works</a>
@@ -120,191 +129,238 @@
             </div>
         </div>
     </section>
-    
+
     <!-- Services Preview -->
     <section class="section">
         <div class="container">
             <div class="text-center mb-2xl">
                 <h2 class="animate-fade-in">Our Premium Services</h2>
-                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Professional cleaning solutions tailored to your needs, using eco-friendly products and advanced techniques.</p>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Professional cleaning solutions
+                    tailored to your needs, using eco-friendly products and advanced techniques.</p>
             </div>
-            
+
             <div class="row justify-content-center g-4">
                 <div class="col-lg-6 col-md-6">
                     <div class="card service-card animate-fade-in h-100">
                         <div class="service-icon">
-                            <img src="images/services/wash-fold.jpg" alt="Wash & Fold Service" style="width: 100%; height: auto; max-height: 200px; object-fit: cover;">
+                            <img src="images/services/wash-fold.jpg" alt="Wash & Fold Service"
+                                style="width: 100%; height: auto; max-height: 200px; object-fit: cover;">
                         </div>
                         <h3 class="service-title">Wash & Fold</h3>
-                        <p class="service-description">Professional washing, drying, and folding with premium detergents and fabric softeners.</p>
+                        <p class="service-description">Professional washing, drying, and folding with premium detergents
+                            and fabric softeners.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-6 col-md-6">
                     <div class="card service-card animate-fade-in h-100">
                         <div class="service-icon">
-                            <img src="images/services/dry-cleaning.jpg" alt="Dry Cleaning Service" style="width: 100%; height: auto; max-height: 200px; object-fit: cover;">
+                            <img src="images/services/dry-cleaning.jpg" alt="Dry Cleaning Service"
+                                style="width: 100%; height: auto; max-height: 200px; object-fit: cover;">
                         </div>
                         <h3 class="service-title">Dry Cleaning</h3>
-                        <p class="service-description">Expert dry cleaning for delicate fabrics, suits, dresses, and formal wear.</p>
+                        <p class="service-description">Expert dry cleaning for delicate fabrics, suits, dresses, and
+                            formal wear.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-6 col-md-6">
                     <div class="card service-card animate-fade-in h-100">
                         <div class="service-icon">
-                            <img src="images/services/ironing.jpg" alt="Ironing Service" style="width: 100%; height: auto; max-height: 200px; object-fit: cover;">
+                            <img src="images/services/ironing.jpg" alt="Ironing Service"
+                                style="width: 100%; height: auto; max-height: 200px; object-fit: cover;">
                         </div>
                         <h3 class="service-title">Ironing & Pressing</h3>
-                        <p class="service-description">Perfect ironing and pressing for a crisp, professional look every time.</p>
+                        <p class="service-description">Perfect ironing and pressing for a crisp, professional look every
+                            time.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-6 col-md-6">
                     <div class="card service-card animate-fade-in h-100">
                         <div class="service-icon">
-                            <img src="images/services/express.jpg" alt="Express Delivery Service" style="width: 100%; height: auto; max-height: 200px; object-fit: cover;">
+                            <img src="images/services/express.jpg" alt="Express Delivery Service"
+                                style="width: 100%; height: auto; max-height: 200px; object-fit: cover;">
                         </div>
                         <h3 class="service-title">Express Delivery</h3>
-                        <p class="service-description">Same-day delivery for urgent laundry needs. Fast and reliable service.</p>
+                        <p class="service-description">Same-day delivery for urgent laundry needs. Fast and reliable
+                            service.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    
+
     <!-- How It Works Section -->
     <section class="section" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
         <div class="container">
             <div class="text-center mb-2xl">
-                <h2 class="animate-fade-in" style="color: var(--gray-900); font-weight: 700; font-size: 2.5rem; margin-bottom: var(--space-md);">How It Works</h2>
-                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto; color: var(--gray-700); font-size: 1.125rem; line-height: 1.6;">Get fresh laundry in three simple steps. Schedule, we pickup, we deliver.</p>
+                <h2 class="animate-fade-in"
+                    style="color: var(--gray-900); font-weight: 700; font-size: 2.5rem; margin-bottom: var(--space-md);">
+                    How It Works</h2>
+                <p class="animate-fade-in"
+                    style="max-width: 600px; margin: 0 auto; color: var(--gray-700); font-size: 1.125rem; line-height: 1.6;">
+                    Get fresh laundry in three simple steps. Schedule, we pickup, we deliver.</p>
             </div>
-            
+
             <div class="row justify-content-center g-4">
                 <div class="col-lg-4 col-md-6">
-                    <div class="text-center animate-fade-in" style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
-                        <div class="mb-4" style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+                    <div class="text-center animate-fade-in"
+                        style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
+                        <div class="mb-4"
+                            style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <path
+                                    d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
                             </svg>
                         </div>
-                        <h3 style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">1. Schedule Pickup</h3>
-                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Book your pickup online or through our app. Choose a time that works for your schedule.</p>
+                        <h3
+                            style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">
+                            1. Schedule Pickup</h3>
+                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Book your pickup online
+                            or through our app. Choose a time that works for your schedule.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
-                    <div class="text-center animate-fade-in" style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
-                        <div class="mb-4" style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
-                                <path d="M2 17L12 22L22 17"/>
-                                <path d="M2 12L12 17L22 12"/>
+                    <div class="text-center animate-fade-in"
+                        style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
+                        <div class="mb-4"
+                            style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" />
+                                <path d="M2 17L12 22L22 17" />
+                                <path d="M2 12L12 17L22 12" />
                             </svg>
                         </div>
-                        <h3 style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">2. We Clean</h3>
-                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Our professional team handles your laundry with eco-friendly products and premium care.</p>
+                        <h3
+                            style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">
+                            2. We Clean</h3>
+                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Our professional team
+                            handles your laundry with eco-friendly products and premium care.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
-                    <div class="text-center animate-fade-in" style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
-                        <div class="mb-4" style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <rect x="1" y="3" width="15" height="13"/>
-                                <polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/>
-                                <circle cx="5.5" cy="18.5" r="2.5"/>
-                                <circle cx="18.5" cy="18.5" r="2.5"/>
+                    <div class="text-center animate-fade-in"
+                        style="background: white; padding: var(--space-2xl); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transition: var(--transition-base); height: 100%;">
+                        <div class="mb-4"
+                            style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13" />
+                                <polygon points="16,8 20,8 23,11 23,16 16,16 16,8" />
+                                <circle cx="5.5" cy="18.5" r="2.5" />
+                                <circle cx="18.5" cy="18.5" r="2.5" />
                             </svg>
                         </div>
-                        <h3 style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">3. Fast Delivery</h3>
-                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Fresh, clean laundry delivered right to your door at your scheduled time.</p>
+                        <h3
+                            style="color: var(--gray-900); font-weight: 600; font-size: 1.25rem; margin-bottom: var(--space-sm);">
+                            3. Fast Delivery</h3>
+                        <p style="color: var(--gray-600); line-height: 1.6; margin-bottom: 0;">Fresh, clean laundry
+                            delivered right to your door at your scheduled time.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-    
+
     <!-- Why Choose Us Section -->
     <section class="section" style="background: var(--gray-50);">
         <div class="container">
             <div class="text-center mb-2xl">
                 <h2 class="animate-fade-in">Why Choose Laundroman</h2>
-                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Experience the difference with our premium laundry service designed for your convenience.</p>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Experience the difference with our
+                    premium laundry service designed for your convenience.</p>
             </div>
-            
+
             <div class="row justify-content-center g-4">
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in text-center h-100">
-                        <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
-                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <path d="M12 2L2 7L12 12L22 7L12 2Z"/>
-                                <path d="M2 17L12 22L22 17"/>
-                                <path d="M2 12L12 17L22 12"/>
+                        <div
+                            style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <path d="M12 2L2 7L12 12L22 7L12 2Z" />
+                                <path d="M2 17L12 22L22 17" />
+                                <path d="M2 12L12 17L22 12" />
                             </svg>
                         </div>
                         <h3>Free Pickup & Delivery</h3>
                         <p>Convenient door-to-door service at no extra cost. We come to you and deliver back to you.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in text-center h-100">
-                        <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
-                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                <polyline points="22 4 12 14.01 9 11.01"/>
+                        <div
+                            style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
                             </svg>
                         </div>
                         <h3>Eco-Friendly Cleaning</h3>
-                        <p>We use biodegradable detergents and energy-efficient equipment to protect the environment.</p>
+                        <p>We use biodegradable detergents and energy-efficient equipment to protect the environment.
+                        </p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in text-center h-100">
-                        <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
-                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        <div
+                            style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                             </svg>
                         </div>
                         <h3>Premium Quality</h3>
                         <p>Professional cleaning with attention to detail. Your clothes deserve the best care.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in text-center h-100">
-                        <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
-                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12 6 12 12 16 14"/>
+                        <div
+                            style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
                             </svg>
                         </div>
                         <h3>Same-Day Service</h3>
                         <p>Need it fast? We offer same-day delivery for urgent laundry needs.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in text-center h-100">
-                        <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
-                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <div
+                            style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                             </svg>
                         </div>
                         <h3>100% Satisfaction</h3>
                         <p>We guarantee your satisfaction. If you're not happy, we'll re-clean for free.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in text-center h-100">
-                        <div style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
-                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                <line x1="12" y1="1" x2="12" y2="23"/>
-                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        <div
+                            style="width: 60px; height: 60px; margin: 0 auto var(--space-md); background: var(--primary-light); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23" />
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                             </svg>
                         </div>
                         <h3>Affordable Pricing</h3>
@@ -314,24 +370,28 @@
             </div>
         </div>
     </section>
-    
+
     <!-- Testimonials Section -->
     <section class="section" style="background: var(--gray-50);">
         <div class="container">
             <div class="text-center mb-2xl">
                 <h2 class="animate-fade-in">What Our Customers Say</h2>
-                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Real experiences from real customers who trust Laundroman with their laundry.</p>
+                <p class="animate-fade-in" style="max-width: 600px; margin: 0 auto;">Real experiences from real
+                    customers who trust Laundroman with their laundry.</p>
             </div>
-            
+
             <div class="row justify-content-center g-4">
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in h-100 text-center">
                         <div style="margin-bottom: var(--space-md);">
                             <span style="color: var(--accent); font-size: 1.5rem;">★★★★★</span>
                         </div>
-                        <p>"Laundroman has saved me so much time. The app is easy to use, and the quality is consistently excellent. Worth every penny!"</p>
-                        <div style="margin-top: var(--space-md); display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);">
-                            <img src="images/testimonials/customer1.jpg" alt="James Chen" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        <p>"Laundroman has saved me so much time. The app is easy to use, and the quality is
+                            consistently excellent. Worth every penny!"</p>
+                        <div
+                            style="margin-top: var(--space-md); display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);">
+                            <img src="images/testimonials/customer1.jpg" alt="James Chen"
+                                style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
                             <div>
                                 <div style="font-weight: 600;">James Chen</div>
                                 <div style="font-size: 0.875rem; color: var(--gray-600);">Tech Entrepreneur</div>
@@ -339,15 +399,18 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in h-100 text-center">
                         <div style="margin-bottom: var(--space-md);">
                             <span style="color: var(--accent); font-size: 1.5rem;">★★★★★</span>
                         </div>
-                        <p>"The process is incredibly simple. I schedule pickups from my phone, and they always arrive on time. My clothes have never been cleaner!"</p>
-                        <div style="margin-top: var(--space-md); display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);">
-                            <img src="images/testimonials/customer2.jpg" alt="Sarah Mitchell" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        <p>"The process is incredibly simple. I schedule pickups from my phone, and they always arrive
+                            on time. My clothes have never been cleaner!"</p>
+                        <div
+                            style="margin-top: var(--space-md); display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);">
+                            <img src="images/testimonials/customer2.jpg" alt="Sarah Mitchell"
+                                style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
                             <div>
                                 <div style="font-weight: 600;">Sarah Mitchell</div>
                                 <div style="font-size: 0.875rem; color: var(--gray-600);">Busy Mom</div>
@@ -355,15 +418,18 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4 col-md-6">
                     <div class="card animate-fade-in h-100 text-center">
                         <div style="margin-bottom: var(--space-md);">
                             <span style="color: var(--accent); font-size: 1.5rem;">★★★★★</span>
                         </div>
-                        <p>"I was skeptical at first, but Laundroman exceeded my expectations. The pickup and delivery process is seamless and reliable."</p>
-                        <div style="margin-top: var(--space-md); display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);">
-                            <img src="images/testimonials/customer3.jpg" alt="Emily Rodriguez" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        <p>"I was skeptical at first, but Laundroman exceeded my expectations. The pickup and delivery
+                            process is seamless and reliable."</p>
+                        <div
+                            style="margin-top: var(--space-md); display: flex; flex-direction: column; align-items: center; gap: var(--space-sm);">
+                            <img src="images/testimonials/customer3.jpg" alt="Emily Rodriguez"
+                                style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
                             <div>
                                 <div style="font-weight: 600;">Emily Rodriguez</div>
                                 <div style="font-size: 0.875rem; color: var(--gray-600);">College Student</div>
@@ -377,18 +443,25 @@
     <!-- CTA Section -->
     <section class="section">
         <div class="container">
-            <div class="text-center animate-fade-in" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: var(--space-3xl); border-radius: var(--radius-xl);">
-                <h2 style="color: white; margin-bottom: var(--space-lg);">Ready to Experience Premium Laundry Service?</h2>
-                <p style="color: rgba(255, 255, 255, 0.9); margin-bottom: var(--space-xl); max-width: 600px; margin-left: auto; margin-right: auto;">Join thousands of satisfied customers who enjoy fresh, clean laundry delivered right to their door.</p>
+            <div class="text-center animate-fade-in"
+                style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: var(--space-3xl); border-radius: var(--radius-xl);">
+                <h2 style="color: white; margin-bottom: var(--space-lg);">Ready to Experience Premium Laundry Service?
+                </h2>
+                <p
+                    style="color: rgba(255, 255, 255, 0.9); margin-bottom: var(--space-xl); max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Join thousands of satisfied customers who enjoy fresh, clean laundry delivered right to their door.
+                </p>
                 <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
-                    <a href="register.html" class="btn btn-large" style="background: white; color: var(--primary);">Get Started Today</a>
+                    <a href="register.html" class="btn btn-large" style="background: white; color: var(--primary);">Get
+                        Started Today</a>
                 </div>
             </div>
         </div>
     </section>
-    
+
     <!-- Enhanced Footer -->
-    <footer class="footer" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white; padding-top: var(--space-4xl); padding-bottom: var(--space-xl);">
+    <footer class="footer"
+        style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white; padding-top: var(--space-4xl); padding-bottom: var(--space-xl);">
         <div class="container">
             <!-- Main Footer Content -->
             <div class="row g-4 mb-5">
@@ -396,149 +469,195 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="footer-brand">
                         <div class="d-flex align-items-center mb-3">
-                            <svg class="logo-icon me-2" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg class="logo-icon me-2" viewBox="0 0 32 32" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" style="stop-color:#00B4D8" />
+                                        <stop offset="0%" style="stop-color:var(--primary)" />
                                         <stop offset="100%" style="stop-color:#48CAE4" />
                                     </linearGradient>
                                 </defs>
-                                <circle cx="16" cy="16" r="14" fill="url(#footerLogoGrad)"/>
-                                <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
-                                <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="16" cy="16" r="14" fill="url(#footerLogoGrad)" />
+                                <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2" />
+                                <path d="M14 14 L18 14 M14 17 L18 17" stroke="var(--primary)" stroke-width="2"
+                                    stroke-linecap="round" />
                             </svg>
-                            <h4 class="mb-0" style="font-weight: 700; color: white;">Laundroman</h4>
+                            <h4 class="mb-0" style="font-weight: 700; color: var(--primary);">Laundroman</h4>
                         </div>
-                        <p class="mb-4" style="color: rgba(255, 255, 255, 0.8);">Premium laundry and dry cleaning delivery service. Fresh, clean clothes delivered right to your doorstep.</p>
-                        
+                        <p class="mb-4" style="color: rgba(255, 255, 255, 0.8);">Premium laundry and dry cleaning
+                            delivery service. Fresh, clean clothes delivered right to your doorstep.</p>
+
                         <!-- Statistics -->
                         <div class="row g-3 mb-4">
                             <div class="col-6">
                                 <div class="text-center">
                                     <h5 style="color: var(--primary); font-weight: 700;">50K+</h5>
-                                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); margin: 0;">Happy Customers</p>
+                                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); margin: 0;">Happy
+                                        Customers</p>
                                 </div>
                             </div>
                             <div class="col-6">
                                 <div class="text-center">
                                     <h5 style="color: var(--primary); font-weight: 700;">100K+</h5>
-                                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); margin: 0;">Orders Delivered</p>
+                                    <p style="font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); margin: 0;">Orders
+                                        Delivered</p>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!-- Key Features -->
                         <div class="d-flex flex-column gap-2">
                             <div class="d-flex align-items-center">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2" class="me-2">
-                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                    stroke-width="2" class="me-2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
                                 </svg>
                                 <small style="color: rgba(255, 255, 255, 0.8);">Eco-Friendly Cleaning</small>
                             </div>
                             <div class="d-flex align-items-center">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2" class="me-2">
-                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                    stroke-width="2" class="me-2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                                 </svg>
                                 <small style="color: rgba(255, 255, 255, 0.8);">100% Satisfaction Guarantee</small>
                             </div>
                             <div class="d-flex align-items-center">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2" class="me-2">
-                                    <circle cx="12" cy="12" r="10"/>
-                                    <polyline points="12 6 12 12 16 14"/>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                    stroke-width="2" class="me-2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
                                 </svg>
                                 <small style="color: rgba(255, 255, 255, 0.8);">Same-Day Delivery</small>
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Quick Links -->
                 <div class="col-lg-2 col-md-6">
                     <h5 class="mb-3" style="font-weight: 600; color: white;">Explore</h5>
                     <ul class="list-unstyled">
-                        <li class="mb-2"><a href="index.html" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Home</a></li>
-                        <li class="mb-2"><a href="services.html" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Services</a></li>
-                        <li class="mb-2"><a href="pricing.html" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Pricing</a></li>
-                        <li class="mb-2"><a href="how-it-works.html" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">How It Works</a></li>
-                        <li class="mb-2"><a href="about.html" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">About Us</a></li>
-                        <li class="mb-2"><a href="contact.html" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Contact</a></li>
+                        <li class="mb-2"><a href="index.html" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Home</a>
+                        </li>
+                        <li class="mb-2"><a href="services.html" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Services</a>
+                        </li>
+                        <li class="mb-2"><a href="pricing.html" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Pricing</a>
+                        </li>
+                        <li class="mb-2"><a href="how-it-works.html" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">How
+                                It Works</a></li>
+                        <li class="mb-2"><a href="about.html" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">About
+                                Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Contact</a>
+                        </li>
                     </ul>
                 </div>
-                
+
                 <!-- Support -->
                 <div class="col-lg-2 col-md-6">
                     <h5 class="mb-3" style="font-weight: 600; color: white;">Support</h5>
                     <ul class="list-unstyled">
-                        <li class="mb-2"><a href="contact.html" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Contact Us</a></li>
-                        <li class="mb-2"><a href="#" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Privacy Policy</a></li>
-                        <li class="mb-2"><a href="#" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Terms of Service</a></li>
-                        <li class="mb-2"><a href="#" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">FAQ</a></li>
-                        <li class="mb-2"><a href="#" class="footer-link" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Get Help</a></li>
+                        <li class="mb-2"><a href="contact.html" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Contact
+                                Us</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Privacy
+                                Policy</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Terms
+                                of Service</a></li>
+                        <li class="mb-2"><a href="#" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">FAQ</a>
+                        </li>
+                        <li class="mb-2"><a href="#" class="footer-link"
+                                style="color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: color 0.3s;">Get
+                                Help</a></li>
                     </ul>
                 </div>
-                
+
                 <!-- Newsletter -->
                 <div class="col-lg-4 col-md-6">
                     <h5 class="mb-3" style="font-weight: 600; color: white;">Stay Connected</h5>
-                    <p class="mb-3" style="color: rgba(255, 255, 255, 0.8);">Get exclusive offers and laundry tips delivered to your inbox.</p>
-                    
+                    <p class="mb-3" style="color: rgba(255, 255, 255, 0.8);">Get exclusive offers and laundry tips
+                        delivered to your inbox.</p>
+
                     <form class="newsletter-form mb-4">
                         <div class="input-group">
-                            <input type="email" class="form-control" placeholder="Enter your email" style="border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); color: white; padding: 0.75rem;">
-                            <button class="btn btn-primary" type="submit" style="background: var(--primary); border: none; padding: 0.75rem 1.5rem;">Subscribe</button>
+                            <input type="email" class="form-control" placeholder="Enter your email"
+                                style="border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.1); color: white; padding: 0.75rem;">
+                            <button class="btn btn-primary" type="submit"
+                                style="background: var(--primary); border: none; padding: 0.75rem 1.5rem;">Subscribe</button>
                         </div>
                     </form>
-                    
+
                     <!-- Social Media -->
                     <div class="d-flex gap-3">
-                        <a href="#" class="social-icon" style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s;">
+                        <a href="#" class="social-icon"
+                            style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z"/>
-                                <path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998z"/>
-                                <circle cx="18.406" cy="5.594" r="1.44"/>
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073z" />
+                                <path
+                                    d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998z" />
+                                <circle cx="18.406" cy="5.594" r="1.44" />
                             </svg>
                         </a>
-                        <a href="#" class="social-icon" style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s;">
+                        <a href="#" class="social-icon"
+                            style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                             </svg>
                         </a>
-                        <a href="#" class="social-icon" style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s;">
+                        <a href="#" class="social-icon"
+                            style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                <path
+                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
                             </svg>
                         </a>
-                        <a href="#" class="social-icon" style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s;">
+                        <a href="#" class="social-icon"
+                            style="width: 40px; height: 40px; background: rgba(255, 255, 255, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: all 0.3s;">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 2.68 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                                <path
+                                    d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 2.68 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
                             </svg>
                         </a>
                     </div>
                 </div>
             </div>
-            
+
             <!-- Bottom Footer -->
             <div class="border-top pt-4" style="border-color: rgba(255, 255, 255, 0.2);">
                 <div class="row align-items-center">
                     <div class="col-md-6">
-                        <p class="mb-0" style="color: rgba(255, 255, 255, 0.7);">&copy; 2026 Laundroman. All rights reserved. Made with ❤️ for clean clothes.</p>
+                        <p class="mb-0" style="color: rgba(255, 255, 255, 0.7);">&copy; 2026 Laundroman. All rights
+                            reserved. Made with ❤️ for clean clothes.</p>
                     </div>
                     <div class="col-md-6 text-md-end">
                         <div class="d-flex align-items-center justify-content-md-end gap-2">
                             <small style="color: rgba(255, 255, 255, 0.6);">Payment Methods:</small>
                             <!-- Payment Icons -->
                             <svg width="32" height="20" viewBox="0 0 32 20" fill="white" style="opacity: 0.7;">
-                                <rect width="32" height="20" rx="2" fill="white"/>
-                                <text x="16" y="13" text-anchor="middle" fill="#1a1a1a" font-size="8" font-weight="bold">VISA</text>
+                                <rect width="32" height="20" rx="2" fill="white" />
+                                <text x="16" y="13" text-anchor="middle" fill="#1a1a1a" font-size="8"
+                                    font-weight="bold">VISA</text>
                             </svg>
                             <svg width="32" height="20" viewBox="0 0 32 20" fill="white" style="opacity: 0.7;">
-                                <rect width="32" height="20" rx="2" fill="white"/>
-                                <text x="16" y="13" text-anchor="middle" fill="#1a1a1a" font-size="6" font-weight="bold">MC</text>
+                                <rect width="32" height="20" rx="2" fill="white" />
+                                <text x="16" y="13" text-anchor="middle" fill="#1a1a1a" font-size="6"
+                                    font-weight="bold">MC</text>
                             </svg>
                             <svg width="32" height="20" viewBox="0 0 32 20" fill="white" style="opacity: 0.7;">
-                                <rect width="32" height="20" rx="2" fill="white"/>
-                                <text x="16" y="13" text-anchor="middle" fill="#1a1a1a" font-size="6" font-weight="bold">AMEX</text>
+                                <rect width="32" height="20" rx="2" fill="white" />
+                                <text x="16" y="13" text-anchor="middle" fill="#1a1a1a" font-size="6"
+                                    font-weight="bold">AMEX</text>
                             </svg>
                         </div>
                     </div>
@@ -546,29 +665,29 @@
             </div>
         </div>
     </footer>
-    
+
     <!-- Scroll to Top Button -->
     <button class="scroll-to-top" onclick="scrollToTop()" aria-label="Scroll to top">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 15l-6-6-6 6"/>
+            <path d="M18 15l-6-6-6 6" />
         </svg>
     </button>
-    
+
     <!-- JavaScript -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/main.js"></script>
-    
+
     <!-- Mobile Menu Fix Script -->
     <script>
         // Fix mobile menu toggle
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const navbarToggler = document.querySelector('.navbar-toggler');
             const navbarCollapse = document.querySelector('.navbar-collapse');
             const mobileMenu = document.querySelector('.mobile-menu');
             const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
-            
+
             // Close mobile menu function
-            window.closeMobileMenu = function() {
+            window.closeMobileMenu = function () {
                 if (navbarCollapse) {
                     navbarCollapse.classList.remove('show');
                 }
@@ -579,9 +698,9 @@
                     mobileMenuOverlay.classList.remove('show');
                 }
             };
-            
+
             if (navbarToggler && navbarCollapse) {
-                navbarToggler.addEventListener('click', function() {
+                navbarToggler.addEventListener('click', function () {
                     setTimeout(() => {
                         navbarCollapse.classList.toggle('show');
                         if (mobileMenu) {
@@ -592,24 +711,24 @@
                         }
                     }, 10);
                 });
-                
+
                 // Close mobile menu when clicking on links
                 const navLinks = document.querySelectorAll('.navbar-nav .nav-link, .navbar-nav .btn');
                 navLinks.forEach(link => {
-                    link.addEventListener('click', function() {
+                    link.addEventListener('click', function () {
                         closeMobileMenu();
                     });
                 });
-                
+
                 // Close mobile menu when clicking on overlay
                 if (mobileMenuOverlay) {
-                    mobileMenuOverlay.addEventListener('click', function() {
+                    mobileMenuOverlay.addEventListener('click', function () {
                         closeMobileMenu();
                     });
                 }
             }
         });
-        
+
         // Scroll to top functionality
         function scrollToTop() {
             window.scrollTo({
@@ -617,9 +736,9 @@
                 behavior: 'smooth'
             });
         }
-        
+
         // Show/hide scroll to top button
-        window.addEventListener('scroll', function() {
+        window.addEventListener('scroll', function () {
             const scrollButton = document.querySelector('.scroll-to-top');
             if (scrollButton) {
                 if (window.pageYOffset > 300) {
@@ -631,4 +750,5 @@
         });
     </script>
 </body>
+
 </html>

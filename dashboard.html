@@ -1,22 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Laundromat App</title>
-    <meta name="description" content="Manage your laundry orders, schedule pickups, and track deliveries with Laundromat App dashboard.">
-    
+    <title>Dashboard - Laundroman</title>
+    <meta name="description"
+        content="Manage your laundry orders, schedule pickups, and track deliveries with Laundroman dashboard.">
+
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- CSS -->
     <link rel="stylesheet" href="css/styles.css">
-    
+
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2300B4D8' /><stop offset='100%25' style='stop-color:%2348CAE4' /></linearGradient></defs><circle cx='16' cy='16' r='14' fill='url(%23grad)'/><path d='M12 10 L20 10 L20 22 L12 22 Z' fill='white' stroke='white' stroke-width='2'/><path d='M14 14 L18 14 M14 17 L18 17' stroke='%2300B4D8' stroke-width='2' stroke-linecap='round'/></svg>">
-    
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2300B4D8' /><stop offset='100%25' style='stop-color:%2348CAE4' /></linearGradient></defs><circle cx='16' cy='16' r='14' fill='url(%23grad)'/><path d='M12 10 L20 10 L20 22 L12 22 Z' fill='white' stroke='white' stroke-width='2'/><path d='M14 14 L18 14 M14 17 L18 17' stroke='%2300B4D8' stroke-width='2' stroke-linecap='round'/></svg>">
+
     <!-- Dashboard Specific Styles -->
     <style>
         .dashboard-layout {
@@ -24,7 +27,7 @@
             min-height: 100vh;
             padding-top: 0;
         }
-        
+
         .sidebar {
             width: 280px;
             background: var(--gray-900);
@@ -34,16 +37,16 @@
             overflow-y: auto;
             z-index: 100;
         }
-        
+
         .sidebar-header {
             padding: var(--space-xl);
             border-bottom: 1px solid var(--gray-800);
         }
-        
+
         .sidebar-nav {
             padding: var(--space-lg);
         }
-        
+
         .sidebar-link {
             display: flex;
             align-items: center;
@@ -55,25 +58,25 @@
             margin-bottom: var(--space-sm);
             transition: var(--transition-fast);
         }
-        
+
         .sidebar-link:hover,
         .sidebar-link.active {
             background: var(--gray-800);
             color: white;
         }
-        
+
         .sidebar-link svg {
             width: 20px;
             height: 20px;
         }
-        
+
         .main-content {
             flex: 1;
             margin-left: 280px;
             background: var(--gray-50);
             min-height: 100vh;
         }
-        
+
         .top-bar {
             background: white;
             padding: var(--space-lg) var(--space-xl);
@@ -85,7 +88,7 @@
             top: 0;
             z-index: 50;
         }
-        
+
         .search-bar {
             display: flex;
             align-items: center;
@@ -94,7 +97,7 @@
             padding: var(--space-sm) var(--space-md);
             width: 300px;
         }
-        
+
         .search-bar input {
             border: none;
             background: none;
@@ -102,13 +105,13 @@
             flex: 1;
             margin-left: var(--space-sm);
         }
-        
+
         .top-bar-actions {
             display: flex;
             align-items: center;
             gap: var(--space-md);
         }
-        
+
         .notification-btn {
             position: relative;
             background: none;
@@ -116,7 +119,7 @@
             padding: var(--space-sm);
             cursor: pointer;
         }
-        
+
         .notification-badge {
             position: absolute;
             top: 0;
@@ -126,7 +129,7 @@
             background: var(--accent);
             border-radius: 50%;
         }
-        
+
         .user-avatar {
             width: 40px;
             height: 40px;
@@ -138,18 +141,18 @@
             color: white;
             font-weight: 600;
         }
-        
+
         .dashboard-content {
             padding: var(--space-xl);
         }
-        
+
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: var(--space-lg);
             margin-bottom: var(--space-2xl);
         }
-        
+
         .stat-card {
             background: white;
             padding: var(--space-xl);
@@ -157,7 +160,7 @@
             box-shadow: var(--shadow-sm);
             border: 1px solid var(--gray-200);
         }
-        
+
         .stat-icon {
             width: 48px;
             height: 48px;
@@ -168,19 +171,19 @@
             justify-content: center;
             margin-bottom: var(--space-md);
         }
-        
+
         .stat-value {
             font-size: 2rem;
             font-weight: 700;
             color: var(--gray-900);
             margin-bottom: var(--space-xs);
         }
-        
+
         .stat-label {
             color: var(--gray-600);
             font-size: 0.875rem;
         }
-        
+
         .orders-table {
             background: white;
             border-radius: var(--radius-lg);
@@ -188,7 +191,7 @@
             border: 1px solid var(--gray-200);
             overflow: hidden;
         }
-        
+
         .table-header {
             padding: var(--space-xl);
             border-bottom: 1px solid var(--gray-200);
@@ -196,12 +199,12 @@
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .table {
             width: 100%;
             border-collapse: collapse;
         }
-        
+
         .table th {
             text-align: left;
             padding: var(--space-md) var(--space-xl);
@@ -210,16 +213,16 @@
             color: var(--gray-700);
             border-bottom: 1px solid var(--gray-200);
         }
-        
+
         .table td {
             padding: var(--space-md) var(--space-xl);
             border-bottom: 1px solid var(--gray-200);
         }
-        
+
         .table tr:hover {
             background: var(--gray-50);
         }
-        
+
         .status-badge {
             display: inline-block;
             padding: 0.25rem 0.75rem;
@@ -227,27 +230,27 @@
             font-size: 0.75rem;
             font-weight: 600;
         }
-        
+
         .status-pending {
             background: var(--gray-200);
             color: var(--gray-700);
         }
-        
+
         .status-processing {
             background: var(--primary-light);
             color: var(--primary-dark);
         }
-        
+
         .status-completed {
             background: #10B981;
             color: white;
         }
-        
+
         .status-delivered {
             background: var(--primary);
             color: white;
         }
-        
+
         .cta-card {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
             color: white;
@@ -256,43 +259,43 @@
             text-align: center;
             margin-bottom: var(--space-2xl);
         }
-        
+
         .cta-card h3 {
             color: white;
             margin-bottom: var(--space-md);
         }
-        
+
         .cta-card p {
             color: rgba(255, 255, 255, 0.9);
             margin-bottom: var(--space-xl);
         }
-        
+
         .btn-white {
             background: white;
             color: var(--primary);
         }
-        
+
         .btn-white:hover {
             background: var(--gray-50);
         }
-        
+
         /* Dashboard Sections */
         .dashboard-section {
             display: none;
             animation: fadeIn 0.3s ease-in-out;
         }
-        
+
         .dashboard-section.active {
             display: block;
         }
-        
+
         /* Additional Dashboard Styles */
         .btn-sm {
             padding: 0.5rem 1rem;
             font-size: 0.875rem;
             min-height: 36px;
         }
-        
+
         .payment-method {
             display: flex;
             justify-content: space-between;
@@ -302,7 +305,7 @@
             border-radius: var(--radius-md);
             margin-bottom: var(--space-md);
         }
-        
+
         .billing-item {
             display: flex;
             justify-content: space-between;
@@ -310,16 +313,16 @@
             padding: var(--space-lg);
             border-bottom: 1px solid var(--gray-200);
         }
-        
+
         .billing-item:last-child {
             border-bottom: none;
         }
-        
+
         .amount {
             font-weight: 600;
             color: var(--primary);
         }
-        
+
         .address-item {
             display: flex;
             justify-content: space-between;
@@ -329,20 +332,20 @@
             border-radius: var(--radius-md);
             margin-bottom: var(--space-md);
         }
-        
+
         .address-actions {
             display: flex;
             gap: var(--space-sm);
         }
-        
+
         .notification-settings {
             margin-bottom: var(--space-2xl);
         }
-        
+
         .setting-item {
             margin-bottom: var(--space-lg);
         }
-        
+
         .setting-label {
             display: flex;
             align-items: center;
@@ -350,34 +353,36 @@
             font-weight: 500;
             margin-bottom: var(--space-xs);
         }
-        
+
         .setting-label input[type="checkbox"] {
             width: 20px;
             height: 20px;
         }
-        
+
         .service-status {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-top: var(--space-md);
         }
-        
+
         .price {
             font-weight: 600;
             color: var(--primary);
         }
-        
+
         @keyframes fadeIn {
             from {
                 opacity: 0;
                 transform: translateY(10px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
         /* Mobile Responsiveness */
         @media (max-width: 1023px) {
             .sidebar {
@@ -385,19 +390,21 @@
                 transition: var(--transition-base);
                 z-index: 1000;
             }
-            
+
             .sidebar.active {
                 transform: translateX(0);
             }
-            
+
             .main-content {
                 margin-left: 0;
+                width: 100%;
+                max-width: 100vw; overflow-x: hidden;
             }
-            
+
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-            
+
             /* Show mobile menu toggle */
             .mobile-menu-toggle {
                 display: flex !important;
@@ -410,7 +417,7 @@
                 cursor: pointer;
                 padding: 0;
             }
-            
+
             .mobile-menu-toggle span {
                 display: block;
                 width: 100%;
@@ -419,96 +426,96 @@
                 border-radius: 2px;
                 transition: var(--transition-fast);
             }
-            
+
             .mobile-menu-toggle.active span:nth-child(1) {
                 transform: rotate(45deg) translate(5px, 5px);
             }
-            
+
             .mobile-menu-toggle.active span:nth-child(2) {
                 opacity: 0;
             }
-            
+
             .mobile-menu-toggle.active span:nth-child(3) {
                 transform: rotate(-45deg) translate(7px, -6px);
             }
-            
+
             /* Mobile table improvements */
             .table {
                 font-size: 0.875rem;
             }
-            
+
             .table th,
             .table td {
                 padding: var(--space-sm);
             }
-            
+
             /* Hide some table columns on mobile */
             .table th:nth-child(4),
             .table td:nth-child(4) {
                 display: none;
             }
         }
-        
+
         @media (max-width: 767px) {
             .top-bar {
                 padding: var(--space-md);
             }
-            
+
             .search-bar {
                 width: 150px;
             }
-            
+
             .dashboard-content {
                 padding: var(--space-md);
             }
-            
+
             .stats-grid {
                 grid-template-columns: 1fr;
                 gap: var(--space-md);
             }
-            
+
             /* Mobile table improvements */
             .table {
                 font-size: 0.8rem;
             }
-            
+
             .table th,
             .table td {
                 padding: var(--space-xs) var(--space-sm);
             }
-            
+
             /* Stack table on very small screens */
             .table {
                 display: block;
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
             }
-            
+
             .table thead {
                 display: none;
             }
-            
+
             .table tbody,
             .table tr,
             .table td {
                 display: block;
                 width: 100%;
             }
-            
+
             .table tr {
                 margin-bottom: var(--space-lg);
                 border: 1px solid var(--gray-200);
                 border-radius: var(--radius-md);
                 padding: var(--space-md);
             }
-            
+
             .table td {
                 text-align: right;
                 padding-left: 50%;
                 position: relative;
                 border: none;
             }
-            
+
             .table td::before {
                 content: attr(data-label);
                 position: absolute;
@@ -519,13 +526,13 @@
                 font-weight: 600;
                 color: var(--gray-700);
             }
-            
+
             /* Mobile card improvements */
             .card {
                 padding: var(--space-lg);
                 margin-bottom: var(--space-md);
             }
-            
+
             .payment-method,
             .billing-item,
             .address-item {
@@ -533,156 +540,161 @@
                 align-items: flex-start;
                 gap: var(--space-md);
             }
-            
+
             .address-actions {
                 width: 100%;
                 justify-content: flex-end;
             }
-            
+
             /* Mobile form improvements */
             .form-input {
-                font-size: 16px; /* Prevents zoom on iOS */
+                font-size: 16px;
+                /* Prevents zoom on iOS */
                 min-height: 48px;
             }
-            
+
             .btn {
                 min-height: 48px;
                 font-size: 16px;
             }
-            
+
             /* Mobile service grid */
             .grid-cols-2 {
                 grid-template-columns: 1fr;
             }
         }
-        
+
         /* 360px Specific Mobile Styles */
         @media (max-width: 360px) {
+
             /* Sidebar adjustments for 360px */
             .sidebar {
                 width: 280px;
                 max-width: 85vw;
             }
-            
+
             .sidebar-header {
                 padding: var(--space-lg);
             }
-            
+
             .sidebar-nav {
                 padding: var(--space-md);
             }
-            
+
             .sidebar-link {
                 padding: var(--space-sm) var(--space-md);
                 font-size: 0.85rem;
                 margin-bottom: var(--space-xs);
             }
-            
+
             .sidebar-link svg {
                 width: 18px;
                 height: 18px;
             }
-            
+
             /* Top bar adjustments */
             .top-bar {
-                padding: var(--space-sm) var(--space-md);
-                flex-wrap: nowrap;
+                padding: var(--space-sm);
+                flex-wrap: wrap;
                 gap: var(--space-sm);
             }
-            
-            .top-bar > div:first-child {
+
+            .top-bar>div:first-child {
                 width: auto;
                 justify-content: flex-start;
                 gap: var(--space-sm);
                 flex: 1;
             }
-            
+
             .search-bar {
-                width: 120px;
-                order: 2;
-                margin-top: 0;
+                width: 100%;
+                order: 3;
+                margin-top: var(--space-xs);
                 flex-shrink: 0;
             }
-            
+
             .search-bar input {
                 font-size: 12px;
             }
-            
+
             .top-bar-actions {
                 gap: var(--space-xs);
-                margin-left: var(--space-xs);
+                margin-left: auto;
                 flex-shrink: 0;
+                position: absolute;
+                right: var(--space-sm);
+                top: var(--space-sm);
             }
-            
+
             .user-avatar {
                 width: 32px;
                 height: 32px;
                 font-size: 0.75rem;
             }
-            
+
             /* Dashboard content adjustments */
             .dashboard-content {
                 padding: var(--space-sm);
             }
-            
+
             /* Stats cards for 360px */
             .stat-card {
                 padding: var(--space-md);
             }
-            
+
             .stat-icon {
                 width: 40px;
                 height: 40px;
             }
-            
+
             .stat-value {
                 font-size: 1.5rem;
             }
-            
+
             .stat-label {
                 font-size: 0.75rem;
             }
-            
+
             /* CTA Card adjustments */
             .cta-card {
                 padding: var(--space-lg);
             }
-            
+
             .cta-card h3 {
                 font-size: 1.1rem;
             }
-            
+
             .cta-card p {
                 font-size: 0.85rem;
             }
-            
+
             /* Table improvements for 360px */
             .table td::before {
                 font-size: 0.75rem;
             }
-            
+
             .table td {
                 font-size: 0.8rem;
                 padding-left: 40%;
             }
-            
+
             .status-badge {
                 font-size: 0.65rem;
                 padding: 0.2rem 0.5rem;
             }
-            
+
             /* Button adjustments */
             .btn {
                 padding: 0.5rem 0.75rem;
                 font-size: 0.85rem;
             }
-            
+
             .btn-sm {
                 padding: 0.4rem 0.6rem;
                 font-size: 0.75rem;
                 min-height: 32px;
             }
-            
+
             /* Overlay for mobile sidebar */
             .sidebar-overlay {
                 display: none;
@@ -696,7 +708,7 @@
                 opacity: 0;
                 transition: opacity 0.3s ease;
             }
-            
+
             .sidebar-overlay.show {
                 display: block;
                 opacity: 1;
@@ -704,15 +716,16 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Sidebar Overlay for Mobile -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
-    
+
     <div class="dashboard-layout">
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <a href="index.html" class="logo" style="color: white;">
+                <a href="index.html" class="logo" style="color: var(--primary);">
                     <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <defs>
                             <linearGradient id="sidebarLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -720,58 +733,60 @@
                                 <stop offset="100%" style="stop-color:#48CAE4" />
                             </linearGradient>
                         </defs>
-                        <circle cx="16" cy="16" r="14" fill="url(#sidebarLogoGrad)"/>
-                        <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
-                        <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="16" cy="16" r="14" fill="url(#sidebarLogoGrad)" />
+                        <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2" />
+                        <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2"
+                            stroke-linecap="round" />
                     </svg>
-                    Laundromat App
+                    Laundroman
                 </a>
             </div>
-            
+
             <nav class="sidebar-nav">
                 <a href="#" class="sidebar-link active">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="3" width="7" height="7"/>
-                        <rect x="14" y="3" width="7" height="7"/>
-                        <rect x="14" y="14" width="7" height="7"/>
-                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
                     </svg>
                     Overview
                 </a>
                 <a href="#" class="sidebar-link">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                        <polyline points="14 2 14 8 20 8"/>
-                        <line x1="16" y1="13" x2="8" y2="13"/>
-                        <line x1="16" y1="17" x2="8" y2="17"/>
-                        <polyline points="10 9 9 9 8 9"/>
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                        <polyline points="10 9 9 9 8 9" />
                     </svg>
                     Orders
                 </a>
                 <a href="#" class="sidebar-link">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                        <circle cx="12" cy="10" r="3"/>
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                        <circle cx="12" cy="10" r="3" />
                     </svg>
                     Addresses
                 </a>
                 <a href="#" class="sidebar-link">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                     </svg>
                     Notifications
                 </a>
                 <a href="login.html" class="sidebar-link" onclick="handleLogout(event)">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3"/>
-                        <path d="M12 1v6m0 6v6m4.22-13.22l4.24 4.24M1.54 9.96l4.24 4.24M1.54 14.04l4.24-4.24M18.46 14.04l4.24-4.24"/>
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M12 1v6m0 6v6m4.22-13.22l4.24 4.24M1.54 9.96l4.24 4.24M1.54 14.04l4.24-4.24M18.46 14.04l4.24-4.24" />
                     </svg>
                     Logout
                 </a>
             </nav>
         </aside>
-        
+
         <!-- Main Content -->
         <main class="main-content">
             <!-- Top Bar -->
@@ -782,30 +797,31 @@
                         <span></span>
                         <span></span>
                     </button>
-                    <h1 style="font-size: 1.5rem; color: var(--gray-900);">Dashboard</h1>
+                    <h1 style="font-size: 1.5rem; color: var(--gray-900); margin: 0;">Dashboard</h1>
                 </div>
-                
+
                 <div class="search-bar">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="11" cy="11" r="8"/>
-                        <path d="m21 21-4.35-4.35"/>
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.35-4.35" />
                     </svg>
                     <input type="text" placeholder="Search orders...">
                 </div>
-                
+
                 <div class="top-bar-actions">
                     <button class="notification-btn">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                         </svg>
                         <span class="notification-badge"></span>
                     </button>
-                    
+
                     <div class="user-avatar">JD</div>
                 </div>
             </div>
-            
+
             <!-- Dashboard Content -->
             <div class="dashboard-content">
                 <!-- Overview Section -->
@@ -816,60 +832,65 @@
                         <p>Schedule a pickup and let us handle the rest. Premium service at your fingertips.</p>
                         <a href="#" class="btn btn-large btn-white">Schedule a Pickup</a>
                     </div>
-                    
+
                     <!-- Stats Grid -->
                     <div class="stats-grid">
                         <div class="stat-card">
                             <div class="stat-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <polyline points="14 2 14 8 20 8"/>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                    stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
                                 </svg>
                             </div>
                             <div class="stat-value">3</div>
                             <div class="stat-label">Active Orders</div>
                         </div>
-                        
+
                         <div class="stat-card">
                             <div class="stat-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                    stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                    <polyline points="22 4 12 14.01 9 11.01" />
                                 </svg>
                             </div>
                             <div class="stat-value">24</div>
                             <div class="stat-label">Completed Orders</div>
                         </div>
-                        
+
                         <div class="stat-card">
                             <div class="stat-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                    <line x1="12" y1="1" x2="12" y2="23"/>
-                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                    stroke-width="2">
+                                    <line x1="12" y1="1" x2="12" y2="23" />
+                                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                                 </svg>
                             </div>
                             <div class="stat-value">$45.80</div>
                             <div class="stat-label">Wallet Balance</div>
                         </div>
-                        
+
                         <div class="stat-card">
                             <div class="stat-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)"
+                                    stroke-width="2">
+                                    <path
+                                        d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                                 </svg>
                             </div>
                             <div class="stat-value">Premium</div>
                             <div class="stat-label">Membership</div>
                         </div>
                     </div>
-                    
+
                     <!-- Recent Orders Table -->
                     <div class="orders-table">
                         <div class="table-header">
                             <h2>Recent Orders</h2>
                             <a href="#" class="btn btn-secondary">View All</a>
                         </div>
-                        
+
                         <table class="table">
                             <thead>
                                 <tr>
@@ -887,7 +908,8 @@
                                     <td data-label="Service">Wash & Fold</td>
                                     <td data-label="Pickup">Jan 28, 2024</td>
                                     <td data-label="Delivery">Jan 30, 2024</td>
-                                    <td data-label="Status"><span class="status-badge status-delivered">Delivered</span></td>
+                                    <td data-label="Status"><span class="status-badge status-delivered">Delivered</span>
+                                    </td>
                                     <td data-label="Payment">$25.00</td>
                                 </tr>
                                 <tr>
@@ -895,7 +917,8 @@
                                     <td data-label="Service">Dry Cleaning</td>
                                     <td data-label="Pickup">Jan 29, 2024</td>
                                     <td data-label="Delivery">Feb 1, 2024</td>
-                                    <td data-label="Status"><span class="status-badge status-processing">Processing</span></td>
+                                    <td data-label="Status"><span
+                                            class="status-badge status-processing">Processing</span></td>
                                     <td data-label="Payment">$45.00</td>
                                 </tr>
                                 <tr>
@@ -903,7 +926,8 @@
                                     <td data-label="Service">Express Delivery</td>
                                     <td data-label="Pickup">Jan 30, 2024</td>
                                     <td data-label="Delivery">Jan 30, 2024</td>
-                                    <td data-label="Status"><span class="status-badge status-pending">Pending</span></td>
+                                    <td data-label="Status"><span class="status-badge status-pending">Pending</span>
+                                    </td>
                                     <td data-label="Payment">$35.00</td>
                                 </tr>
                                 <tr>
@@ -911,14 +935,15 @@
                                     <td data-label="Service">Wash & Fold</td>
                                     <td data-label="Pickup">Jan 27, 2024</td>
                                     <td data-label="Delivery">Jan 29, 2024</td>
-                                    <td data-label="Status"><span class="status-badge status-completed">Completed</span></td>
+                                    <td data-label="Status"><span class="status-badge status-completed">Completed</span>
+                                    </td>
                                     <td data-label="Payment">$20.00</td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-                
+
                 <!-- Orders Section -->
                 <div id="orders-section" class="dashboard-section" style="display: none;">
                     <div class="orders-table">
@@ -926,7 +951,7 @@
                             <h2>All Orders</h2>
                             <a href="#" class="btn btn-primary">New Order</a>
                         </div>
-                        
+
                         <table class="table">
                             <thead>
                                 <tr>
@@ -945,7 +970,8 @@
                                     <td data-label="Service">Wash & Fold</td>
                                     <td data-label="Pickup">Jan 28, 2024</td>
                                     <td data-label="Delivery">Jan 30, 2024</td>
-                                    <td data-label="Status"><span class="status-badge status-delivered">Delivered</span></td>
+                                    <td data-label="Status"><span class="status-badge status-delivered">Delivered</span>
+                                    </td>
                                     <td data-label="Payment">$25.00</td>
                                     <td data-label="Actions"><a href="#" class="btn btn-secondary btn-sm">View</a></td>
                                 </tr>
@@ -954,7 +980,8 @@
                                     <td data-label="Service">Dry Cleaning</td>
                                     <td data-label="Pickup">Jan 29, 2024</td>
                                     <td data-label="Delivery">Feb 1, 2024</td>
-                                    <td data-label="Status"><span class="status-badge status-processing">Processing</span></td>
+                                    <td data-label="Status"><span
+                                            class="status-badge status-processing">Processing</span></td>
                                     <td data-label="Payment">$45.00</td>
                                     <td data-label="Actions"><a href="#" class="btn btn-secondary btn-sm">Track</a></td>
                                 </tr>
@@ -963,7 +990,8 @@
                                     <td data-label="Service">Express Delivery</td>
                                     <td data-label="Pickup">Jan 30, 2024</td>
                                     <td data-label="Delivery">Jan 30, 2024</td>
-                                    <td data-label="Status"><span class="status-badge status-pending">Pending</span></td>
+                                    <td data-label="Status"><span class="status-badge status-pending">Pending</span>
+                                    </td>
                                     <td data-label="Payment">$35.00</td>
                                     <td data-label="Actions"><a href="#" class="btn btn-secondary btn-sm">Edit</a></td>
                                 </tr>
@@ -971,13 +999,13 @@
                         </table>
                     </div>
                 </div>
-                
+
                 <!-- Schedule Pickup Section -->
                 <div id="schedule-section" class="dashboard-section" style="display: none;">
                     <div class="card">
                         <h2>Schedule a Pickup</h2>
                         <p>Choose your preferred date and time for laundry pickup.</p>
-                        
+
                         <form class="pickup-form">
                             <div class="form-group">
                                 <label class="form-label">Service Type</label>
@@ -988,12 +1016,12 @@
                                     <option>Express Delivery</option>
                                 </select>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label class="form-label">Pickup Date</label>
                                 <input type="date" class="form-input" required>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label class="form-label">Pickup Time</label>
                                 <select class="form-input">
@@ -1004,22 +1032,23 @@
                                     <option>5:00 PM - 7:00 PM</option>
                                 </select>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label class="form-label">Address</label>
                                 <input type="text" class="form-input" placeholder="Enter pickup address" required>
                             </div>
-                            
+
                             <div class="form-group">
                                 <label class="form-label">Special Instructions</label>
-                                <textarea class="form-input" rows="3" placeholder="Any special care instructions..."></textarea>
+                                <textarea class="form-input" rows="3"
+                                    placeholder="Any special care instructions..."></textarea>
                             </div>
-                            
+
                             <button type="submit" class="btn btn-primary btn-large">Schedule Pickup</button>
                         </form>
                     </div>
                 </div>
-                
+
                 <!-- Active Services Section -->
                 <div id="services-section" class="dashboard-section" style="display: none;">
                     <div class="grid grid-cols-1 grid-cols-2">
@@ -1031,7 +1060,7 @@
                                 <span class="price">$1.99/lb</span>
                             </div>
                         </div>
-                        
+
                         <div class="card">
                             <h3>Dry Cleaning</h3>
                             <p>Professional dry cleaning for delicate fabrics.</p>
@@ -1040,7 +1069,7 @@
                                 <span class="price">Starting at $15</span>
                             </div>
                         </div>
-                        
+
                         <div class="card">
                             <h3>Ironing & Pressing</h3>
                             <p>Perfect ironing for business and formal wear.</p>
@@ -1049,7 +1078,7 @@
                                 <span class="price">$3.99/item</span>
                             </div>
                         </div>
-                        
+
                         <div class="card">
                             <h3>Express Delivery</h3>
                             <p>Same-day delivery for urgent needs.</p>
@@ -1060,7 +1089,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Billing Section -->
                 <div id="billing-section" class="dashboard-section" style="display: none;">
                     <div class="card">
@@ -1073,7 +1102,7 @@
                                 </div>
                                 <button class="btn btn-secondary btn-sm">Edit</button>
                             </div>
-                            
+
                             <div class="payment-method">
                                 <div class="payment-info">
                                     <strong>PayPal</strong>
@@ -1082,10 +1111,10 @@
                                 <button class="btn btn-secondary btn-sm">Edit</button>
                             </div>
                         </div>
-                        
+
                         <button class="btn btn-primary">Add Payment Method</button>
                     </div>
-                    
+
                     <div class="card">
                         <h2>Billing History</h2>
                         <div class="billing-history">
@@ -1096,7 +1125,7 @@
                                 </div>
                                 <span class="amount">$25.00</span>
                             </div>
-                            
+
                             <div class="billing-item">
                                 <div>
                                     <strong>Order #FF-2024-002</strong>
@@ -1107,7 +1136,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Addresses Section -->
                 <div id="addresses-section" class="dashboard-section" style="display: none;">
                     <div class="card">
@@ -1123,7 +1152,7 @@
                                     <button class="btn btn-secondary btn-sm">Delete</button>
                                 </div>
                             </div>
-                            
+
                             <div class="address-item">
                                 <div class="address-info">
                                     <strong>Office</strong>
@@ -1135,11 +1164,11 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <button class="btn btn-primary">Add New Address</button>
                     </div>
                 </div>
-                
+
                 <!-- Notifications Section -->
                 <div id="notifications-section" class="dashboard-section" style="display: none;">
                     <div class="card">
@@ -1152,7 +1181,7 @@
                                 </label>
                                 <p>Receive updates about your orders via email</p>
                             </div>
-                            
+
                             <div class="setting-item">
                                 <label class="setting-label">
                                     <input type="checkbox" checked>
@@ -1160,7 +1189,7 @@
                                 </label>
                                 <p>Get text messages for pickup and delivery</p>
                             </div>
-                            
+
                             <div class="setting-item">
                                 <label class="setting-label">
                                     <input type="checkbox">
@@ -1169,11 +1198,11 @@
                                 <p>Receive special offers and promotions</p>
                             </div>
                         </div>
-                        
+
                         <button class="btn btn-primary">Save Preferences</button>
                     </div>
                 </div>
-                
+
                 <!-- Settings Section -->
                 <div id="settings-section" class="dashboard-section" style="display: none;">
                     <div class="card">
@@ -1183,22 +1212,22 @@
                                 <label class="form-label">Full Name</label>
                                 <input type="text" class="form-input" value="John Doe">
                             </div>
-                            
+
                             <div class="form-group">
                                 <label class="form-label">Email</label>
                                 <input type="email" class="form-input" value="john@example.com">
                             </div>
-                            
+
                             <div class="form-group">
                                 <label class="form-label">Phone</label>
                                 <input type="tel" class="form-input" value="(555) 123-4567">
                             </div>
-                            
+
                             <div class="form-group">
                                 <label class="form-label">Password</label>
                                 <input type="password" class="form-input" placeholder="Enter new password">
                             </div>
-                            
+
                             <button type="submit" class="btn btn-primary">Update Profile</button>
                         </form>
                     </div>
@@ -1206,7 +1235,7 @@
             </div>
         </main>
     </div>
-    
+
     <!-- JavaScript -->
     <script src="js/main.js"></script>
     <script>
@@ -1217,7 +1246,7 @@
                 this.sections = document.querySelectorAll('.dashboard-section');
                 this.init();
             }
-            
+
             init() {
                 this.sidebarLinks.forEach(link => {
                     link.addEventListener('click', (e) => {
@@ -1226,13 +1255,13 @@
                     });
                 });
             }
-            
+
             switchSection(clickedLink) {
                 // Get the target section from link text
                 const linkText = clickedLink.textContent.trim();
                 let targetSectionId = '';
-                
-                switch(linkText) {
+
+                switch (linkText) {
                     case 'Overview':
                         targetSectionId = 'overview-section';
                         break;
@@ -1255,38 +1284,38 @@
                         this.handleLogout();
                         return;
                 }
-                
+
                 // Switch to the target section
                 this.switchToSection(targetSectionId);
             }
-            
+
             switchToSection(targetSectionId) {
                 // Hide all sections
                 this.sections.forEach(section => {
                     section.style.display = 'none';
                 });
-                
+
                 // Show target section
                 const targetSection = document.getElementById(targetSectionId);
                 if (targetSection) {
                     targetSection.style.display = 'block';
                 }
-                
+
                 // Update active link
                 this.updateActiveLink(targetSectionId);
             }
-            
+
             updateActiveLink(targetSectionId) {
                 this.sidebarLinks.forEach(link => {
                     link.classList.remove('active');
                 });
-                
+
                 // Find and activate the corresponding link
                 this.sidebarLinks.forEach(link => {
                     const linkText = link.textContent.trim();
                     let isActive = false;
-                    
-                    switch(linkText) {
+
+                    switch (linkText) {
                         case 'Overview':
                             isActive = targetSectionId === 'overview-section';
                             break;
@@ -1306,18 +1335,18 @@
                             isActive = targetSectionId === 'settings-section';
                             break;
                     }
-                    
+
                     if (isActive) {
                         link.classList.add('active');
                     }
                 });
             }
-            
+
             handleLogout() {
                 // Clear any stored user data
                 localStorage.removeItem('userToken');
                 localStorage.removeItem('userData');
-                
+
                 // Show confirmation
                 if (confirm('Are you sure you want to logout?')) {
                     // Redirect to login page
@@ -1325,67 +1354,67 @@
                 }
             }
         }
-        
+
         // Logout function for global access
         function handleLogout(event) {
             event.preventDefault();
-            
+
             // Clear any stored user data
             localStorage.removeItem('userToken');
             localStorage.removeItem('userData');
-            
+
             // Show confirmation
             if (confirm('Are you sure you want to logout?')) {
                 // Redirect to login page
                 window.location.href = 'login.html';
             }
         }
-        
+
         // Initialize dashboard
         document.addEventListener('DOMContentLoaded', () => {
             new DashboardNavigation();
         });
-        
+
         // Responsive sidebar toggle
         function toggleSidebar() {
             const sidebar = document.querySelector('.sidebar');
             const mainContent = document.querySelector('.main-content');
             const overlay = document.getElementById('sidebarOverlay');
             const toggleBtn = document.getElementById('mobileSidebarToggle');
-            
+
             if (sidebar && mainContent) {
                 sidebar.classList.toggle('active');
                 overlay.classList.toggle('show');
                 toggleBtn.classList.toggle('active');
             }
         }
-        
+
         // Close sidebar when clicking overlay
         function closeSidebar() {
             const sidebar = document.querySelector('.sidebar');
             const overlay = document.getElementById('sidebarOverlay');
             const toggleBtn = document.getElementById('mobileSidebarToggle');
-            
+
             if (sidebar) {
                 sidebar.classList.remove('active');
                 overlay.classList.remove('show');
                 toggleBtn.classList.remove('active');
             }
         }
-        
+
         // Check screen size and adjust layout
         function checkScreenSize() {
             const sidebar = document.querySelector('.sidebar');
             const mainContent = document.querySelector('.main-content');
             const toggleBtn = document.getElementById('mobileSidebarToggle');
             const overlay = document.getElementById('sidebarOverlay');
-            
+
             if (window.innerWidth < 1024 && sidebar && mainContent) {
                 // Mobile view
                 sidebar.classList.remove('active');
                 overlay.classList.remove('show');
                 toggleBtn.classList.remove('active');
-                
+
                 // Show mobile menu toggle
                 if (toggleBtn) {
                     toggleBtn.style.display = 'flex';
@@ -1395,40 +1424,41 @@
                 sidebar.classList.remove('active');
                 overlay.classList.remove('show');
                 toggleBtn.classList.remove('active');
-                
+
                 // Hide mobile menu toggle
                 if (toggleBtn) {
                     toggleBtn.style.display = 'none';
                 }
             }
         }
-        
+
         // Initialize mobile menu functionality
         document.addEventListener('DOMContentLoaded', () => {
             const toggleBtn = document.getElementById('mobileSidebarToggle');
             const overlay = document.getElementById('sidebarOverlay');
-            
+
             // Add event listeners
             if (toggleBtn) {
                 toggleBtn.addEventListener('click', toggleSidebar);
             }
-            
+
             if (overlay) {
                 overlay.addEventListener('click', closeSidebar);
             }
-            
+
             // Close sidebar when pressing Escape key
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
                     closeSidebar();
                 }
             });
-            
+
             // Check initial screen size
             checkScreenSize();
         });
-        
+
         window.addEventListener('resize', checkScreenSize);
     </script>
 </body>
+
 </html>

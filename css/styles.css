@@ -9,7 +9,7 @@
   --primary-light: #90E0EF;
   --secondary: #48CAE4;
   --accent: #FF6B6B;
-  
+
   /* Neutrals */
   --white: #FFFFFF;
   --gray-50: #F8FAFC;
@@ -22,10 +22,10 @@
   --gray-700: #334155;
   --gray-800: #1E293B;
   --gray-900: #0F172A;
-  
+
   /* Typography */
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  
+
   /* Spacing */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -35,20 +35,20 @@
   --space-2xl: 3rem;
   --space-3xl: 4rem;
   --space-4xl: 6rem;
-  
+
   /* Border Radius */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
   --radius-full: 9999px;
-  
+
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  
+
   /* Transitions */
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
@@ -137,10 +137,21 @@ p {
   gap: var(--space-lg);
 }
 
-.grid-cols-1 { grid-template-columns: 1fr; }
-.grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
-.grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-cols-1 {
+  grid-template-columns: 1fr;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
 
 .flex {
   display: flex;
@@ -162,10 +173,21 @@ p {
   justify-content: space-between;
 }
 
-.gap-sm { gap: var(--space-sm); }
-.gap-md { gap: var(--space-md); }
-.gap-lg { gap: var(--space-lg); }
-.gap-xl { gap: var(--space-xl); }
+.gap-sm {
+  gap: var(--space-sm);
+}
+
+.gap-md {
+  gap: var(--space-md);
+}
+
+.gap-lg {
+  gap: var(--space-lg);
+}
+
+.gap-xl {
+  gap: var(--space-xl);
+}
 
 /* ===== COMPONENTS ===== */
 /* Logo */
@@ -175,8 +197,8 @@ p {
   gap: var(--space-sm);
   text-decoration: none;
   font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--gray-900);
+  font-size: 1.5rem;
+  color: var(--primary);
 }
 
 .logo-icon {
@@ -196,8 +218,8 @@ p {
 
 .navbar-brand {
   font-weight: 700;
-  font-size: 1.25rem;
-  color: var(--gray-900) !important;
+  font-size: 1.5rem;
+  color: var(--primary) !important;
   text-decoration: none;
 }
 
@@ -255,10 +277,14 @@ p {
 .navbar-nav .nav-link.active {
   color: var(--primary) !important;
   background: transparent !important;
+  font-weight: 600 !important;
 }
 
 .navbar-nav .nav-link.active::after {
-  width: 0;
+  width: 30px;
+  height: 3px;
+  background: var(--primary);
+  border-radius: 2px;
 }
 
 .navbar-nav .nav-link:active {
@@ -367,72 +393,72 @@ p {
 
 /* Mobile menu styling */
 .mobile-menu-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    z-index: 999;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
 }
 
 .mobile-menu-overlay.show {
-    opacity: 1;
-    visibility: visible;
+  opacity: 1;
+  visibility: visible;
 }
 
 .mobile-menu {
-    position: fixed;
-    top: 0;
-    right: -400px;
-    width: 350px;
-    height: 100%;
-    background: white;
-    z-index: 1000;
-    transition: all 0.3s ease;
-    overflow-y: auto;
-    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 350px;
+  height: 100%;
+  background: white;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  overflow-y: auto;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
 }
 
 .mobile-menu.show {
-    right: 0;
+  right: 0;
 }
 
 .mobile-nav {
-    padding: var(--space-xl) var(--space-lg);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
 }
 
 .mobile-nav-link {
-    display: block;
-    padding: var(--space-md);
-    color: var(--gray-700);
-    text-decoration: none;
-    border-radius: var(--radius-md);
-    transition: var(--transition-base);
-    font-weight: 500;
+  display: block;
+  padding: var(--space-md);
+  color: var(--gray-700);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: var(--transition-base);
+  font-weight: 500;
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.active {
-    background: var(--primary-light);
-    color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary);
 }
 
 .mobile-nav-link.btn-primary {
-    background: var(--primary);
-    color: white;
+  background: var(--primary);
+  color: white;
 }
 
 .mobile-nav-link.active {
-    background: var(--primary-light);
-    color: var(--primary);
-    font-weight: 600;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
 }
 
 @media (max-width: 991.98px) {
@@ -441,7 +467,7 @@ p {
     width: 100%;
     max-width: 100%;
   }
-  
+
   .navbar-collapse {
     background: var(--white);
     padding: var(--space-lg);
@@ -454,11 +480,11 @@ p {
     right: 0;
     z-index: 1000;
   }
-  
+
   .navbar-nav {
     width: 100%;
   }
-  
+
   .navbar-nav .nav-link {
     display: block;
     width: 100%;
@@ -467,33 +493,44 @@ p {
     border-bottom: 1px solid var(--gray-200);
     margin: 0;
   }
-  
+
+  .navbar-nav .nav-link.active {
+    background: var(--gray-200) !important;
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+    border-left: 4px solid var(--primary);
+  }
+
+  .navbar-nav .nav-link.active::after {
+    display: none;
+  }
+
   .navbar-nav .nav-item:last-child .nav-link {
     border-bottom: none;
   }
-  
+
   .navbar-nav .btn {
     display: block;
     width: 100%;
     margin: var(--space-sm) 0;
     text-align: center;
   }
-  
+
   .mobile-menu-overlay {
     display: none;
   }
-  
+
   .mobile-menu {
     display: none;
   }
-  
+
   /* Ensure hamburger menu is visible */
   .navbar-toggler {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
   }
-  
+
   .navbar-toggler-icon {
     visibility: visible !important;
     opacity: 1 !important;
@@ -694,71 +731,71 @@ body {
   .container {
     padding: 0 var(--space-sm);
   }
-  
+
   .section {
     padding: var(--space-2xl) 0;
   }
-  
+
   .hero {
     padding: calc(72px + var(--space-2xl)) 0 var(--space-2xl);
   }
-  
+
   .hero-actions {
     flex-direction: column;
     align-items: center;
     gap: var(--space-md);
   }
-  
+
   .btn {
     width: 100%;
     max-width: 280px;
     min-height: 48px;
     font-size: 16px;
   }
-  
+
   .grid-cols-2,
   .grid-cols-3,
   .grid-cols-4 {
     grid-template-columns: 1fr;
   }
-  
+
   /* Typography improvements */
   h1 {
     font-size: 2rem;
     line-height: 1.2;
   }
-  
+
   h2 {
     font-size: 1.5rem;
     line-height: 1.3;
   }
-  
+
   h3 {
     font-size: 1.25rem;
     line-height: 1.4;
   }
-  
+
   p {
     font-size: 16px;
     line-height: 1.6;
   }
-  
+
   /* Form improvements */
   .form-input {
     font-size: 16px;
     min-height: 48px;
   }
-  
+
   /* Card improvements */
   .card {
     padding: var(--space-lg);
   }
-  
+
   /* Prevent horizontal scrolling */
   body {
     overflow-x: hidden;
   }
-  
+
   * {
     max-width: 100%;
   }
@@ -766,26 +803,27 @@ body {
 
 /* Tablet: 480px - 767px */
 @media (min-width: 480px) and (max-width: 767px) {
+
   .grid-cols-3,
   .grid-cols-4 {
     grid-template-columns: repeat(2, 1fr);
   }
-  
+
   .btn {
     min-height: 48px;
     font-size: 16px;
   }
-  
+
   .hero-actions {
     gap: var(--space-md);
   }
-  
+
   /* Form improvements */
   .form-input {
     font-size: 16px;
     min-height: 48px;
   }
-  
+
   /* Prevent horizontal scrolling */
   body {
     overflow-x: hidden;
@@ -814,24 +852,65 @@ body {
 }
 
 /* ===== UTILITIES ===== */
-.text-center { text-align: center; }
-.text-left { text-align: left; }
-.text-right { text-align: right; }
+.text-center {
+  text-align: center;
+}
 
-.mb-sm { margin-bottom: var(--space-sm); }
-.mb-md { margin-bottom: var(--space-md); }
-.mb-lg { margin-bottom: var(--space-lg); }
-.mb-xl { margin-bottom: var(--space-xl); }
-.mb-2xl { margin-bottom: var(--space-2xl); }
+.text-left {
+  text-align: left;
+}
 
-.mt-sm { margin-top: var(--space-sm); }
-.mt-md { margin-top: var(--space-md); }
-.mt-lg { margin-top: var(--space-lg); }
-.mt-xl { margin-top: var(--space-xl); }
-.mt-2xl { margin-top: var(--space-2xl); }
+.text-right {
+  text-align: right;
+}
 
-.hidden { display: none; }
-.block { display: block; }
+.mb-sm {
+  margin-bottom: var(--space-sm);
+}
+
+.mb-md {
+  margin-bottom: var(--space-md);
+}
+
+.mb-lg {
+  margin-bottom: var(--space-lg);
+}
+
+.mb-xl {
+  margin-bottom: var(--space-xl);
+}
+
+.mb-2xl {
+  margin-bottom: var(--space-2xl);
+}
+
+.mt-sm {
+  margin-top: var(--space-sm);
+}
+
+.mt-md {
+  margin-top: var(--space-md);
+}
+
+.mt-lg {
+  margin-top: var(--space-lg);
+}
+
+.mt-xl {
+  margin-top: var(--space-xl);
+}
+
+.mt-2xl {
+  margin-top: var(--space-2xl);
+}
+
+.hidden {
+  display: none;
+}
+
+.block {
+  display: block;
+}
 
 /* ===== ANIMATIONS ===== */
 @keyframes fadeIn {
@@ -839,6 +918,7 @@ body {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -943,6 +1023,16 @@ textarea:focus {
 
 [data-theme="dark"] .navbar-nav .nav-link:hover {
   color: var(--primary) !important;
+}
+
+[data-theme="dark"] .navbar-nav .nav-link.active {
+  color: var(--primary) !important;
+  background: var(--gray-200) !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="dark"] .navbar-nav .nav-link.active::after {
+  background: var(--primary);
 }
 
 [data-theme="dark"] .navbar-collapse {
@@ -1237,7 +1327,8 @@ textarea:focus {
 }
 
 /* Dark mode - Lists */
-[data-theme="dark"] ul, [data-theme="dark"] ol {
+[data-theme="dark"] ul,
+[data-theme="dark"] ol {
   color: var(--gray-700);
 }
 
@@ -1507,7 +1598,7 @@ textarea:focus {
   .footer {
     padding-top: var(--space-3xl);
   }
-  
+
   .footer .col-md-6:last-child {
     text-align: center !important;
     margin-top: var(--space-md);
@@ -1516,6 +1607,7 @@ textarea:focus {
 
 /* 360px Mobile View - Footer & Newsletter Fixes */
 @media (max-width: 360px) {
+
   /* Footer headings - ensure single line and left alignment */
   .footer h5,
   .footer .h5 {
@@ -1527,19 +1619,19 @@ textarea:focus {
     margin-bottom: var(--space-sm) !important;
     text-align: left !important;
   }
-  
+
   /* Newsletter form layout fix */
   .newsletter-form {
     margin-bottom: var(--space-md) !important;
   }
-  
+
   .newsletter-form .input-group {
     display: flex !important;
     flex-direction: column !important;
     gap: var(--space-sm) !important;
     width: 100% !important;
   }
-  
+
   .newsletter-form .form-control {
     width: 100% !important;
     min-height: 44px !important;
@@ -1548,7 +1640,7 @@ textarea:focus {
     border-radius: var(--radius-md) !important;
     margin-bottom: 0 !important;
   }
-  
+
   .newsletter-form .btn {
     width: 100% !important;
     min-height: 44px !important;
@@ -1557,79 +1649,79 @@ textarea:focus {
     border-radius: var(--radius-md) !important;
     white-space: nowrap !important;
   }
-  
+
   /* Social media icons - smaller spacing */
   .social-icon {
     width: 35px !important;
     height: 35px !important;
     margin: 0 2px !important;
   }
-  
+
   .social-icon svg {
     width: 18px !important;
     height: 18px !important;
   }
-  
+
   /* Footer link adjustments */
   .footer-link {
     font-size: 0.85rem !important;
     line-height: 1.4 !important;
     padding: 2px 0 !important;
   }
-  
+
   /* Footer description text */
   .footer p {
     font-size: 0.85rem !important;
     line-height: 1.4 !important;
     margin-bottom: var(--space-sm) !important;
   }
-  
+
   /* Footer statistics */
   .footer .row.g-3 {
     gap: var(--space-sm) !important;
   }
-  
+
   .footer .text-center h5 {
     font-size: 0.9rem !important;
     margin-bottom: 2px !important;
   }
-  
+
   .footer .text-center p {
     font-size: 0.75rem !important;
     margin: 0 !important;
   }
-  
+
   /* Key features - smaller text */
   .footer .d-flex.flex-column.gap-2 {
     gap: var(--space-xs) !important;
   }
-  
+
   .footer .d-flex.flex-column.gap-2 small {
     font-size: 0.75rem !important;
     line-height: 1.3 !important;
   }
-  
+
   /* Bottom footer adjustments */
   .footer .border-top {
     padding-top: var(--space-md) !important;
     margin-top: var(--space-lg) !important;
   }
-  
+
   .footer .border-top p {
     font-size: 0.75rem !important;
     text-align: center !important;
     margin-bottom: var(--space-sm) !important;
   }
-  
+
   .footer .border-top .col-md-6:last-child {
     text-align: center !important;
     margin-top: var(--space-sm) !important;
   }
-  
+
   .footer .border-top small {
     font-size: 0.7rem !important;
   }
-  
+
   /* Payment icons - smaller */
   .footer .border-top svg {
     width: 28px !important;
@@ -1643,11 +1735,11 @@ textarea:focus {
   .navbar {
     display: none;
   }
-  
+
   .section {
     padding: var(--space-lg) 0;
   }
-  
+
   body {
     padding-top: 0;
   }
@@ -1657,9 +1749,9 @@ textarea:focus {
 
 /* Hero Backgrounds */
 .hero {
-  background: linear-gradient(135deg, rgba(0, 180, 216, 0.9), rgba(0, 150, 199, 0.9)), 
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><pattern id="laundry-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="2" fill="rgba(255,255,255,0.1)"/><path d="M10 50 Q 50 10 90 50" stroke="rgba(255,255,255,0.05)" fill="none"/><path d="M10 50 Q 50 90 90 50" stroke="rgba(255,255,255,0.05)" fill="none"/></pattern></defs><rect width="1920" height="1080" fill="url(%23laundry-pattern)"/></svg>'),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2300B4D8;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%2348CAE4;stop-opacity:0.1"/></linearGradient></defs><rect width="1920" height="1080" fill="url(%23hero-grad)"/><g opacity="0.1"><circle cx="200" cy="200" r="100" fill="white"/><circle cx="1720" cy="880" r="150" fill="white"/><circle cx="1600" cy="300" r="80" fill="white"/><circle cx="300" cy="900" r="120" fill="white"/></g></svg>');
+  background: linear-gradient(135deg, rgba(0, 180, 216, 0.9), rgba(0, 150, 199, 0.9)),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><pattern id="laundry-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="2" fill="rgba(255,255,255,0.1)"/><path d="M10 50 Q 50 10 90 50" stroke="rgba(255,255,255,0.05)" fill="none"/><path d="M10 50 Q 50 90 90 50" stroke="rgba(255,255,255,0.05)" fill="none"/></pattern></defs><rect width="1920" height="1080" fill="url(%23laundry-pattern)"/></svg>'),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%2300B4D8;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%2348CAE4;stop-opacity:0.1"/></linearGradient></defs><rect width="1920" height="1080" fill="url(%23hero-grad)"/><g opacity="0.1"><circle cx="200" cy="200" r="100" fill="white"/><circle cx="1720" cy="880" r="150" fill="white"/><circle cx="1600" cy="300" r="80" fill="white"/><circle cx="300" cy="900" r="120" fill="white"/></g></svg>');
   background-size: cover, auto, cover;
   background-position: center, center, center;
   background-repeat: no-repeat, repeat, no-repeat;
@@ -1669,7 +1761,7 @@ textarea:focus {
 /* Service Cards Background */
 .service-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="service-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 5 L25 15 L35 15 L30 25 L35 35 L25 35 L20 25 L15 35 L5 35 L10 25 L5 15 L15 15 Z" fill="rgba(0,180,216,0.05)"/></pattern></defs><rect width="400" height="400" fill="url(%23service-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="service-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 5 L25 15 L35 15 L30 25 L35 35 L25 35 L20 25 L15 35 L5 35 L10 25 L5 15 L15 15 Z" fill="rgba(0,180,216,0.05)"/></pattern></defs><rect width="400" height="400" fill="url(%23service-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1678,7 +1770,7 @@ textarea:focus {
 /* How It Works Section */
 .section:nth-child(3) {
   background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.95)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="process-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="3" fill="rgba(0,180,216,0.08)"/><path d="M10 30 L50 30 M30 10 L30 50" stroke="rgba(0,180,216,0.05)" stroke-width="1"/></pattern></defs><rect width="1920" height="600" fill="url(%23process-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="process-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="3" fill="rgba(0,180,216,0.08)"/><path d="M10 30 L50 30 M30 10 L30 50" stroke="rgba(0,180,216,0.05)" stroke-width="1"/></pattern></defs><rect width="1920" height="600" fill="url(%23process-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1687,7 +1779,7 @@ textarea:focus {
 /* Benefits Section */
 .section:nth-child(4) {
   background: linear-gradient(135deg, rgba(0, 180, 216, 0.05), rgba(72, 202, 228, 0.05)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><defs><pattern id="benefits-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="60" height="60" rx="8" fill="none" stroke="rgba(0,180,216,0.1)" stroke-width="2"/><circle cx="40" cy="40" r="5" fill="rgba(0,180,216,0.08)"/></pattern></defs><rect width="1920" height="800" fill="url(%23benefits-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><defs><pattern id="benefits-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="60" height="60" rx="8" fill="none" stroke="rgba(0,180,216,0.1)" stroke-width="2"/><circle cx="40" cy="40" r="5" fill="rgba(0,180,216,0.08)"/></pattern></defs><rect width="1920" height="800" fill="url(%23benefits-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1696,7 +1788,7 @@ textarea:focus {
 /* Testimonials Section */
 .section:nth-child(5) {
   background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.95)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="testimonial-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><text x="50" y="50" font-family="Arial" font-size="40" fill="rgba(0,180,216,0.03)" text-anchor="middle">"</text></pattern></defs><rect width="1920" height="600" fill="url(%23testimonial-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="testimonial-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><text x="50" y="50" font-family="Arial" font-size="40" fill="rgba(0,180,216,0.03)" text-anchor="middle">"</text></pattern></defs><rect width="1920" height="600" fill="url(%23testimonial-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1705,8 +1797,8 @@ textarea:focus {
 /* CTA Section */
 .section:nth-child(6) {
   background: linear-gradient(135deg, rgba(0, 180, 216, 0.9), rgba(0, 150, 199, 0.9)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="cta-pattern" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse"><polygon points="60,10 110,60 60,110 10,60" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="600" fill="url(%23cta-pattern)"/></svg>'),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><g opacity="0.1"><circle cx="100" cy="100" r="50" fill="white"/><circle cx="1820" cy="500" r="70" fill="white"/><circle cx="1500" cy="150" r="40" fill="white"/><circle cx="400" cy="450" r="60" fill="white"/></g></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="cta-pattern" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse"><polygon points="60,10 110,60 60,110 10,60" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="600" fill="url(%23cta-pattern)"/></svg>'),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><g opacity="0.1"><circle cx="100" cy="100" r="50" fill="white"/><circle cx="1820" cy="500" r="70" fill="white"/><circle cx="1500" cy="150" r="40" fill="white"/><circle cx="400" cy="450" r="60" fill="white"/></g></svg>');
   background-size: cover, auto, cover;
   background-position: center, center, center;
   background-repeat: no-repeat, repeat, no-repeat;
@@ -1716,8 +1808,8 @@ textarea:focus {
 /* Home2 Specific Backgrounds */
 .hero-split {
   background: linear-gradient(135deg, rgba(0, 180, 216, 0.95), rgba(0, 150, 199, 0.95)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><pattern id="hero2-pattern" x="0" y="0" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M75 25 L125 75 L75 125 L25 75 Z" fill="rgba(255,255,255,0.08)"/><circle cx="75" cy="75" r="10" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="1920" height="1080" fill="url(%23hero2-pattern)"/></svg>'),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><g opacity="0.08"><rect x="200" y="200" width="200" height="200" rx="20" fill="white" transform="rotate(15 300 300)"/><rect x="1500" y="600" width="150" height="150" rx="15" fill="white" transform="rotate(-20 1575 675)"/><circle cx="1000" cy="400" r="80" fill="white"/><circle cx="300" cy="800" r="60" fill="white"/></g></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><defs><pattern id="hero2-pattern" x="0" y="0" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M75 25 L125 75 L75 125 L25 75 Z" fill="rgba(255,255,255,0.08)"/><circle cx="75" cy="75" r="10" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="1920" height="1080" fill="url(%23hero2-pattern)"/></svg>'),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><g opacity="0.08"><rect x="200" y="200" width="200" height="200" rx="20" fill="white" transform="rotate(15 300 300)"/><rect x="1500" y="600" width="150" height="150" rx="15" fill="white" transform="rotate(-20 1575 675)"/><circle cx="1000" cy="400" r="80" fill="white"/><circle cx="300" cy="800" r="60" fill="white"/></g></svg>');
   background-size: cover, auto, cover;
   background-position: center, center, center;
   background-repeat: no-repeat, repeat, no-repeat;
@@ -1727,7 +1819,7 @@ textarea:focus {
 /* Interactive Service Cards Background */
 .service-card-interactive {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="interactive-pattern" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 5 L45 25 L25 45 L5 25 Z" fill="rgba(0,180,216,0.06)"/><circle cx="25" cy="25" r="3" fill="rgba(255,107,107,0.08)"/></pattern></defs><rect width="400" height="400" fill="url(%23interactive-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="interactive-pattern" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 5 L45 25 L25 45 L5 25 Z" fill="rgba(0,180,216,0.06)"/><circle cx="25" cy="25" r="3" fill="rgba(255,107,107,0.08)"/></pattern></defs><rect width="400" height="400" fill="url(%23interactive-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1736,7 +1828,7 @@ textarea:focus {
 /* Success Stories Background */
 .success-story {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.9)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><pattern id="story-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40 10 L70 40 L40 70 L10 40 Z" fill="rgba(0,180,216,0.04)"/><text x="40" y="45" font-family="Arial" font-size="20" fill="rgba(0,180,216,0.06)" text-anchor="middle">⭐</text></pattern></defs><rect width="600" height="400" fill="url(%23story-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><pattern id="story-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40 10 L70 40 L40 70 L10 40 Z" fill="rgba(0,180,216,0.04)"/><text x="40" y="45" font-family="Arial" font-size="20" fill="rgba(0,180,216,0.06)" text-anchor="middle">⭐</text></pattern></defs><rect width="600" height="400" fill="url(%23story-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1745,8 +1837,8 @@ textarea:focus {
 /* Trust Section Background */
 .section[style*="background: var(--gray-900)"] {
   background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><defs><pattern id="trust-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><polygon points="50,10 90,50 50,90 10,50" fill="rgba(0,180,216,0.1)"/><circle cx="50" cy="50" r="5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="800" fill="url(%23trust-pattern)"/></svg>'),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><g opacity="0.05"><circle cx="200" cy="200" r="100" fill="white"/><circle cx="1720" cy="600" r="120" fill="white"/><rect x="800" y="300" width="200" height="200" rx="20" fill="white" transform="rotate(45 900 400)"/></g></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><defs><pattern id="trust-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><polygon points="50,10 90,50 50,90 10,50" fill="rgba(0,180,216,0.1)"/><circle cx="50" cy="50" r="5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="800" fill="url(%23trust-pattern)"/></svg>'),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 800"><g opacity="0.05"><circle cx="200" cy="200" r="100" fill="white"/><circle cx="1720" cy="600" r="120" fill="white"/><rect x="800" y="300" width="200" height="200" rx="20" fill="white" transform="rotate(45 900 400)"/></g></svg>');
   background-size: cover, auto, cover;
   background-position: center, center, center;
   background-repeat: no-repeat, repeat, no-repeat;
@@ -1756,8 +1848,8 @@ textarea:focus {
 /* Final CTA Background */
 .section[style*="background: linear-gradient(135deg, var(--accent)"] {
   background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(255, 82, 82, 0.9)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="final-cta-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><polygon points="40,15 65,40 40,65 15,40" fill="rgba(255,255,255,0.15)"/><circle cx="40" cy="40" r="8" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="600" fill="url(%23final-cta-pattern)"/></svg>'),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><g opacity="0.1"><circle cx="150" cy="150" r="80" fill="white"/><circle cx="1770" cy="450" r="100" fill="white"/><rect x="800" y="200" width="150" height="150" rx="15" fill="white" transform="rotate(30 875 275)"/></g></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="final-cta-pattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><polygon points="40,15 65,40 40,65 15,40" fill="rgba(255,255,255,0.15)"/><circle cx="40" cy="40" r="8" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="1920" height="600" fill="url(%23final-cta-pattern)"/></svg>'),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><g opacity="0.1"><circle cx="150" cy="150" r="80" fill="white"/><circle cx="1770" cy="450" r="100" fill="white"/><rect x="800" y="200" width="150" height="150" rx="15" fill="white" transform="rotate(30 875 275)"/></g></svg>');
   background-size: cover, auto, cover;
   background-position: center, center, center;
   background-repeat: no-repeat, repeat, no-repeat;
@@ -1767,7 +1859,7 @@ textarea:focus {
 /* Body Background for all pages */
 body {
   background: linear-gradient(135deg, rgba(248, 250, 252, 0.5), rgba(255, 255, 255, 0.5)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2160"><defs><pattern id="body-pattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><circle cx="100" cy="100" r="3" fill="rgba(0,180,216,0.03)"/><path d="M50 100 L150 100 M100 50 L100 150" stroke="rgba(0,180,216,0.02)" stroke-width="1"/></pattern></defs><rect width="1920" height="2160" fill="url(%23body-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2160"><defs><pattern id="body-pattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse"><circle cx="100" cy="100" r="3" fill="rgba(0,180,216,0.03)"/><path d="M50 100 L150 100 M100 50 L100 150" stroke="rgba(0,180,216,0.02)" stroke-width="1"/></pattern></defs><rect width="1920" height="2160" fill="url(%23body-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1777,7 +1869,7 @@ body {
 /* Card Backgrounds */
 .card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.95)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="card-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="40" height="40" rx="5" fill="none" stroke="rgba(0,180,216,0.05)" stroke-width="1"/><circle cx="30" cy="30" r="2" fill="rgba(0,180,216,0.08)"/></pattern></defs><rect width="400" height="400" fill="url(%23card-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs><pattern id="card-pattern" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><rect x="10" y="10" width="40" height="40" rx="5" fill="none" stroke="rgba(0,180,216,0.05)" stroke-width="1"/><circle cx="30" cy="30" r="2" fill="rgba(0,180,216,0.08)"/></pattern></defs><rect width="400" height="400" fill="url(%23card-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1786,7 +1878,7 @@ body {
 /* Footer Background */
 footer {
   background: linear-gradient(135deg, rgba(248, 250, 252, 0.95), rgba(241, 245, 249, 0.95)),
-              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 200"><defs><pattern id="footer-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M50 20 L80 50 L50 80 L20 50 Z" fill="rgba(0,180,216,0.03)"/><circle cx="50" cy="50" r="3" fill="rgba(0,180,216,0.05)"/></pattern></defs><rect width="1920" height="200" fill="url(%23footer-pattern)"/></svg>');
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 200"><defs><pattern id="footer-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M50 20 L80 50 L50 80 L20 50 Z" fill="rgba(0,180,216,0.03)"/><circle cx="50" cy="50" r="3" fill="rgba(0,180,216,0.05)"/></pattern></defs><rect width="1920" height="200" fill="url(%23footer-pattern)"/></svg>');
   background-size: cover, auto;
   background-position: center, center;
   background-repeat: no-repeat, repeat;
@@ -1794,20 +1886,21 @@ footer {
 
 /* Mobile Responsive Background Adjustments */
 @media (max-width: 768px) {
+
   .hero,
   .hero-split,
   .section[style*="background: linear-gradient"],
   body {
     background-attachment: scroll;
   }
-  
+
   .service-card,
   .card,
   .service-card-interactive,
   .success-story {
     background-size: cover, 120%;
   }
-  
+
   .service-icon-large {
     background-repeat: no-repeat, repeat;
   }
@@ -2027,8 +2120,13 @@ footer {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 /* Mobile Button Hover Adjustments */
@@ -2036,7 +2134,7 @@ footer {
   .btn:hover {
     transform: translateY(-2px) translateZ(0);
   }
-  
+
   .btn-large:hover {
     transform: translateY(-3px) translateZ(0);
   }

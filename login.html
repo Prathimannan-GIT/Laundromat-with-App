@@ -1,40 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In - Laundroman</title>
-    <meta name="description" content="Sign in to your Laundroman account to manage your laundry orders, schedule pickups, and track deliveries.">
-    
+    <meta name="description"
+        content="Sign in to your Laundroman account to manage your laundry orders, schedule pickups, and track deliveries.">
+
     <!-- Preconnect to Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- CSS -->
     <link rel="stylesheet" href="css/styles.css">
-    
+
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2300B4D8' /><stop offset='100%25' style='stop-color:%2348CAE4' /></linearGradient></defs><circle cx='16' cy='16' r='14' fill='url(%23grad)'/><path d='M12 10 L20 10 L20 22 L12 22 Z' fill='white' stroke='white' stroke-width='2'/><path d='M14 14 L18 14 M14 17 L18 17' stroke='%2300B4D8' stroke-width='2' stroke-linecap='round'/></svg>">
-    
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2300B4D8' /><stop offset='100%25' style='stop-color:%2348CAE4' /></linearGradient></defs><circle cx='16' cy='16' r='14' fill='url(%23grad)'/><path d='M12 10 L20 10 L20 22 L12 22 Z' fill='white' stroke='white' stroke-width='2'/><path d='M14 14 L18 14 M14 17 L18 17' stroke='%2300B4D8' stroke-width='2' stroke-linecap='round'/></svg>">
+
     <!-- Page Specific Styles -->
     <style>
-        html, body {
+        html,
+        body {
             margin: 0;
             padding: 0;
             height: 100%;
         }
-        
+
         /* Hide scrollbar but keep functionality */
         body::-webkit-scrollbar {
             display: none;
         }
-        
+
         body {
-            -ms-overflow-style: none;  /* IE and Edge */
-            scrollbar-width: none;  /* Firefox */
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
         }
-        
+
         .auth-layout {
             min-height: 100vh;
             display: flex;
@@ -43,7 +49,7 @@
             background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
             padding: var(--space-md);
         }
-        
+
         .auth-card {
             background: white;
             border-radius: var(--radius-xl);
@@ -53,7 +59,7 @@
             max-width: 480px;
             text-align: center;
         }
-        
+
         .auth-logo {
             margin: 0 auto var(--space-2xl);
             display: flex;
@@ -63,33 +69,33 @@
             text-decoration: none;
             font-weight: 700;
             font-size: 1.5rem;
-            color: var(--gray-900);
+            color: var(--primary);
         }
-        
+
         .auth-title {
             margin-bottom: var(--space-sm);
             color: var(--gray-900);
-            font-size: 1.75rem;
+            font-size: 1.25rem;
             font-weight: 600;
         }
-        
+
         .auth-subtitle {
             color: var(--gray-600);
             margin-bottom: var(--space-2xl);
         }
-        
+
         .form-group {
             margin-bottom: var(--space-lg);
             text-align: left;
         }
-        
+
         .form-label {
             display: block;
             margin-bottom: var(--space-sm);
             font-weight: 500;
             color: var(--gray-700);
         }
-        
+
         .form-input {
             width: 100%;
             padding: 0.875rem var(--space-md);
@@ -99,28 +105,28 @@
             transition: var(--transition-fast);
             background: white;
         }
-        
+
         .form-input:focus {
             outline: none;
             border-color: var(--primary);
             box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
         }
-        
+
         .form-input.error {
             border-color: var(--accent);
         }
-        
+
         .error-message {
             color: var(--accent);
             font-size: 0.875rem;
             margin-top: var(--space-xs);
             display: block;
         }
-        
+
         .password-toggle {
             position: relative;
         }
-        
+
         .password-toggle-btn {
             position: absolute;
             right: var(--space-md);
@@ -132,45 +138,45 @@
             color: var(--gray-500);
             padding: var(--space-xs);
         }
-        
+
         .form-options {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: var(--space-lg);
         }
-        
+
         .checkbox-group {
             display: flex;
             align-items: center;
             gap: var(--space-sm);
         }
-        
+
         .checkbox-input {
             margin-top: var(--space-xs);
         }
-        
+
         .checkbox-label {
             font-size: 0.875rem;
             color: var(--gray-600);
         }
-        
+
         .forgot-link {
             font-size: 0.875rem;
             color: var(--primary);
             text-decoration: none;
         }
-        
+
         .forgot-link:hover {
             text-decoration: underline;
         }
-        
+
         .auth-divider {
             margin: var(--space-xl) 0;
             text-align: center;
             position: relative;
         }
-        
+
         .auth-divider::before {
             content: '';
             position: absolute;
@@ -180,20 +186,20 @@
             height: 1px;
             background: var(--gray-200);
         }
-        
+
         .auth-divider span {
             background: white;
             padding: 0 var(--space-md);
             color: var(--gray-500);
             font-size: 0.875rem;
         }
-        
+
         .social-buttons {
             display: flex;
             gap: var(--space-md);
             margin-bottom: var(--space-xl);
         }
-        
+
         .social-btn {
             flex: 1;
             padding: var(--space-md);
@@ -209,56 +215,56 @@
             font-weight: 500;
             color: var(--gray-700);
         }
-        
+
         .social-btn:hover {
             border-color: var(--gray-300);
             background: var(--gray-50);
         }
-        
+
         .auth-footer {
             margin-top: var(--space-xl);
             padding-top: var(--space-xl);
             border-top: 1px solid var(--gray-200);
         }
-        
+
         .auth-footer p {
             color: var(--gray-600);
             margin-bottom: 0;
         }
-        
+
         .auth-footer a {
             color: var(--primary);
             text-decoration: none;
             font-weight: 500;
         }
-        
+
         .auth-footer a:hover {
             text-decoration: underline;
         }
-        
+
         .btn-success {
             background: #10B981;
             color: white;
         }
-        
+
         .btn-success:hover {
             background: #059669;
         }
-        
+
         /* Mobile Responsiveness */
         @media (max-width: 479px) {
             .auth-card {
                 padding: var(--space-xl);
             }
-            
+
             .auth-title {
                 font-size: 1.5rem;
             }
-            
+
             .social-buttons {
                 flex-direction: column;
             }
-            
+
             .form-options {
                 flex-direction: column;
                 gap: var(--space-md);
@@ -267,6 +273,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="auth-layout">
         <div class="auth-card animate-fade-in">
@@ -279,37 +286,40 @@
                             <stop offset="100%" style="stop-color:#48CAE4" />
                         </linearGradient>
                     </defs>
-                    <circle cx="16" cy="16" r="14" fill="url(#authLogoGradLogin)"/>
-                    <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2"/>
-                    <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="16" cy="16" r="14" fill="url(#authLogoGradLogin)" />
+                    <path d="M12 10 L20 10 L20 22 L12 22 Z" fill="white" stroke="white" stroke-width="2" />
+                    <path d="M14 14 L18 14 M14 17 L18 17" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" />
                 </svg>
                 Laundroman
             </a>
-            
+
             <!-- Title -->
             <h1 class="auth-title">Welcome Back</h1>
             <p class="auth-subtitle">Sign in to your Laundroman account to manage your orders and schedule pickups.</p>
-            
+
             <!-- Login Form -->
             <form id="loginForm">
                 <div class="form-group">
                     <label for="email" class="form-label">Email Address</label>
-                    <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com"
+                        required>
                 </div>
-                
+
                 <div class="form-group">
                     <label for="password" class="form-label">Password</label>
                     <div class="password-toggle">
-                        <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
+                        <input type="password" id="password" name="password" class="form-input"
+                            placeholder="Enter your password" required>
                         <button type="button" class="password-toggle-btn" id="passwordToggle">
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                <circle cx="12" cy="12" r="3"/>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                <circle cx="12" cy="12" r="3" />
                             </svg>
                         </button>
                     </div>
                 </div>
-                
+
                 <div class="form-options">
                     <div class="checkbox-group">
                         <input type="checkbox" id="remember" name="remember" class="checkbox-input">
@@ -317,82 +327,91 @@
                     </div>
                     <a href="#" class="forgot-link">Forgot password?</a>
                 </div>
-                
+
                 <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">Sign In</button>
             </form>
-            
+
             <!-- Social Login -->
             <div class="auth-divider">
                 <span>Or continue with</span>
             </div>
-            
+
             <div class="social-buttons">
                 <button type="button" class="social-btn">
                     <svg width="20" height="20" viewBox="0 0 24 24">
-                        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        <path
+                            d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                            fill="#4285F4" />
+                        <path
+                            d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                            fill="#34A853" />
+                        <path
+                            d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+                            fill="#FBBC05" />
+                        <path
+                            d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+                            fill="#EA4335" />
                     </svg>
                     Google
                 </button>
-                
+
                 <button type="button" class="social-btn">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="#1877F2">
-                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        <path
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                     </svg>
                     Facebook
                 </button>
             </div>
-            
+
             <!-- Footer -->
             <div class="auth-footer">
                 <p>Don't have an account? <a href="register.html">Sign Up</a></p>
             </div>
         </div>
     </div>
-    
+
     <!-- JavaScript -->
     <script src="js/main.js"></script>
     <script>
         // Password toggle functionality
-        document.getElementById('passwordToggle').addEventListener('click', function() {
+        document.getElementById('passwordToggle').addEventListener('click', function () {
             const passwordInput = document.getElementById('password');
             const type = passwordInput.type === 'password' ? 'text' : 'password';
             passwordInput.type = type;
-            
+
             // Update icon
-            this.innerHTML = type === 'password' ? 
+            this.innerHTML = type === 'password' ?
                 '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>' :
                 '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
         });
-        
+
         // Form validation and submission
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            
+
             // Show loading state
             const submitBtn = this.querySelector('button[type="submit"]');
             const originalText = submitBtn.textContent;
             submitBtn.textContent = 'Signing In...';
             submitBtn.disabled = true;
-            
+
             // Simulate API call
             setTimeout(() => {
                 submitBtn.textContent = 'Success!';
                 submitBtn.classList.remove('btn-primary');
                 submitBtn.classList.add('btn-success');
-                
+
                 // Redirect to dashboard after delay
                 setTimeout(() => {
                     window.location.href = 'dashboard.html';
                 }, 1500);
             }, 2000);
         });
-        
+
         // Clear error on input
         document.querySelectorAll('.form-input').forEach(input => {
-            input.addEventListener('input', function() {
+            input.addEventListener('input', function () {
                 this.classList.remove('error');
                 const errorMsg = this.parentNode.querySelector('.error-message');
                 if (errorMsg) {
@@ -402,4 +421,5 @@
         });
     </script>
 </body>
+
 </html>

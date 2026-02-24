@@ -48,15 +48,48 @@ class BootstrapNavbar {
   setActiveNavLink() {
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
     
+    // Remove all active classes first
     navLinks.forEach(link => {
-      const href = link.getAttribute('href');
-      if (href === currentPage || (currentPage === '' && href === 'index.html')) {
-        link.classList.add('active');
-      } else {
-        link.classList.remove('active');
-      }
+      link.classList.remove('active');
     });
+    
+    mobileNavLinks.forEach(link => {
+      link.classList.remove('active');
+    });
+    
+    // Function to add active class to matching links
+    const addActiveClass = (links) => {
+      links.forEach(link => {
+        const href = link.getAttribute('href');
+        
+        // Handle exact match
+        if (href === currentPage) {
+          link.classList.add('active');
+          return;
+        }
+        
+        // Handle root/index page
+        if ((currentPage === '' || currentPage === 'index.html') && href === 'index.html') {
+          link.classList.add('active');
+          return;
+        }
+        
+        // Handle pages without extension (some servers serve without .html)
+        const currentPageWithoutExt = currentPage.replace('.html', '');
+        const hrefWithoutExt = href.replace('.html', '');
+        
+        if (currentPageWithoutExt === hrefWithoutExt && hrefWithoutExt !== '') {
+          link.classList.add('active');
+          return;
+        }
+      });
+    };
+    
+    // Add active class to both desktop and mobile nav
+    addActiveClass(navLinks);
+    addActiveClass(mobileNavLinks);
   }
   
   handleMobileNavClick() {
